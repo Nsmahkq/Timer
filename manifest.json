@@ -1,0 +1,20 @@
+{
+  "name": "نسمة - مؤقت الدراسة",
+  "short_name": "نسمة",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF7F5",
+  "theme_color": "#E58CA4",
+  "icons": [
+    {
+      "src": "Butterfly.JPEG",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "Butterfly.JPEG",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
