@@ -7,14 +7,14 @@
   "theme_color": "#E58CA4",
   "icons": [
     {
-      "src": "Butterfly.JPEG",
+      "src": "Butterfly.png",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/png"
     },
     {
-      "src": "Butterfly.JPEG",
+      "src": "Butterfly.png",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/png"
     }
   ]
 }
