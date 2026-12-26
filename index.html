@@ -7,7 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FAF7F5'/%3E%3Cpath d='M32 34c-6-14-20-16-21-5-1 8 8 11 16 9-6 4-8 11-2 15 5 3 8-4 7-11' fill='%23F4B6C6' stroke='%23E58CA4' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M32 34c6-14 20-16 21-5 1 8-8 11-16 9 6 4 8 11 2 15-5 3-8-4-7-11' fill='%23E58CA4' stroke='%23D6738E' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M32 28c-1.5-5-4-8-6-9M32 28c1.5-5 4-8 6-9' fill='none' stroke='%23B85D78' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -78,8 +78,11 @@
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    html[dir="rtl"] body { font-family: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif; }
-    html[dir="ltr"] body { font-family: "Plus Jakarta Sans", "Cairo", system-ui, sans-serif; }
+    html { font-size: 16px; transition: font-size 0.2s ease; }
+    html[data-font-size="large"] { font-size: 18px; }
+    html[data-font-size="xlarge"] { font-size: 20px; }
+    html[dir="rtl"] body { font-family: "IBM Plex Sans Arabic", "DM Sans", system-ui, sans-serif; }
+    html[dir="ltr"] body { font-family: "DM Sans", "IBM Plex Sans Arabic", system-ui, sans-serif; }
 
     .brand-wordmark {
       font-family: "Amiri", "Cairo", serif;
@@ -235,10 +238,22 @@
     html[dir="ltr"] .sheet-panel { right: 0; left: auto; transform: translateX(100%); }
     .sheet-panel.is-open { transform: translateX(0) !important; }
 
-    body.zen-mode header, body.zen-mode #topic-wrap, body.zen-mode #status-row, body.zen-mode #quote-card-wrap {
-      opacity: 0; pointer-events: none; height: 0; margin: 0 !important; padding: 0 !important; overflow: hidden;
+    body.zen-mode header, body.zen-mode #topic-wrap, body.zen-mode #status-row, body.zen-mode #quote-card-wrap, body.zen-mode #floating-dock {
+      opacity: 0; pointer-events: none; height: 0; margin: 0 !important; padding: 0 !important; overflow: hidden; visibility: hidden;
     }
-    body.zen-mode #main-card { background: transparent; border-color: transparent; box-shadow: none; backdrop-filter: none; margin-top: 8vh; }
+    body.zen-mode #app-shell {
+      padding-top: 0 !important; padding-bottom: 0 !important;
+      justify-content: center !important; align-items: center !important; min-height: 100vh !important;
+    }
+    body.zen-mode #main-card {
+      background: transparent; border-color: transparent; box-shadow: none; backdrop-filter: none;
+      margin: 0 auto !important; padding: 1rem !important; width: 100%;
+    }
+    #zen-exit-btn {
+      position: fixed; top: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 60;
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.2s ease;
+    }
+    body.zen-mode #zen-exit-btn.is-visible { opacity: 1; pointer-events: auto; }
 
     #toast, #celebration-banner { transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes gentlePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.86); } }
@@ -253,6 +268,13 @@
   <canvas id="ambient-canvas"></canvas>
   <canvas id="confetti-canvas"></canvas>
 
+  <button id="zen-exit-btn" type="button" class="btn-icon h-10 px-5 rounded-full text-xs font-bold shadow-lg flex items-center gap-2 cursor-pointer" style="background-color: var(--bg-card-solid);">
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline>
+      <line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+    </svg>
+    <span id="zen-exit-lbl">خروج من التكبير</span>
+  </button>
   <div id="app-shell" class="max-w-3xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 min-h-screen flex flex-col">
 
     <!-- Header -->
@@ -616,6 +638,14 @@
           </div>
           <hr style="border-color: var(--border-soft);" />
           <div class="space-y-2">
+            <div id="lbl-font-size" class="text-sm font-bold"></div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-fsize="normal" class="fsize-btn py-2 rounded-xl text-xs font-bold border cursor-pointer"></button>
+              <button type="button" data-fsize="large" class="fsize-btn py-2 rounded-xl text-xs font-bold border cursor-pointer"></button>
+              <button type="button" data-fsize="xlarge" class="fsize-btn py-2 rounded-xl text-xs font-bold border cursor-pointer"></button>
+            </div>
+          </div>
+          <div class="space-y-2">
             <div id="lbl-dark-style" class="text-sm font-bold"></div>
             <div class="grid grid-cols-2 gap-2">
               <button type="button" data-dark-style="matte" class="dark-style-btn py-2 rounded-xl text-xs font-bold border cursor-pointer"></button>
@@ -790,6 +820,9 @@
           lblIdentity: 'الهوية والاسم',
           lblShowHeart: 'قلب صغير',
           lblShowDoodle: 'خط فني',
+          lblFontSize: 'حجم الخط',
+          fontSizes: { normal: 'عادي', large: 'كبير', xlarge: 'كبير جداً' },
+          zenExit: 'خروج من التكبير',
           lblDarkStyle: 'الوضع الليلي',
           darkStyles: { matte: 'مطفي هادئ', illuminated: 'مضيء' },
           lblAccent: 'اللون الرئيسي',
@@ -908,6 +941,9 @@
           lblIdentity: 'Identity & Name',
           lblShowHeart: 'Heart dot',
           lblShowDoodle: 'Doodle line',
+          lblFontSize: 'Font size',
+          fontSizes: { normal: 'Normal', large: 'Large', xlarge: 'Extra Large' },
+          zenExit: 'Exit Fullscreen',
           lblDarkStyle: 'Dark mode',
           darkStyles: { matte: 'Matte', illuminated: 'Illuminated' },
           lblAccent: 'Accent color',
@@ -966,6 +1002,7 @@
         showHeart: true,
         showDoodle: false,
         theme: 'light',
+        fontSize: 'large',
         darkStyle: 'matte',
         accent: '#E58CA4',
         timerStyle: 'dial',
@@ -1243,6 +1280,7 @@
         const root = document.documentElement;
         root.setAttribute('data-theme', state.theme);
         root.setAttribute('data-dark-style', state.darkStyle);
+        root.setAttribute('data-font-size', state.fontSize || 'large');
         root.style.setProperty('--accent', state.accent);
         const bg = document.getElementById('bg-layer');
         bg.className = 'bg-' + state.bgStyle;
@@ -1314,6 +1352,14 @@
         document.getElementById('lbl-identity').textContent = t.lblIdentity;
         document.getElementById('lbl-show-heart').textContent = t.lblShowHeart;
         document.getElementById('lbl-show-doodle').textContent = t.lblShowDoodle;
+        document.getElementById('lbl-font-size').textContent = t.lblFontSize;
+        document.getElementById('zen-exit-lbl').textContent = t.zenExit;
+        document.querySelectorAll('.fsize-btn').forEach(btn => {
+          btn.textContent = t.fontSizes[btn.dataset.fsize];
+          const act = (state.fontSize || 'large') === btn.dataset.fsize;
+          btn.style.backgroundColor = act ? 'var(--accent)' : 'var(--bg-subtle)';
+          btn.style.color = act ? '#fff' : 'var(--text-main)';
+        });
         document.getElementById('lbl-dark-style').textContent = t.lblDarkStyle;
         document.querySelectorAll('.dark-style-btn').forEach(btn => {
           btn.textContent = t.darkStyles[btn.dataset.darkStyle];
@@ -1648,7 +1694,26 @@
       document.getElementById('lang-btn').onclick = () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; saveState(); renderAll(); };
       document.getElementById('theme-btn').onclick = () => { state.theme = state.theme === 'light' ? 'dark' : 'light'; saveState(); applyVisuals(); };
       document.getElementById('mute-btn').onclick = () => { state.muted = !state.muted; saveState(); applyVisuals(); showToast(state.muted ? i18n[state.lang].toastMuted : i18n[state.lang].toastUnmuted); };
-      document.getElementById('zen-top-btn').onclick = () => document.body.classList.toggle('zen-mode');
+      let zenBtnTimer = null;
+      function showZenExitBtn() {
+        const zb = document.getElementById('zen-exit-btn');
+        zb.classList.add('is-visible');
+        clearTimeout(zenBtnTimer);
+        zenBtnTimer = setTimeout(() => { if (document.body.classList.contains('zen-mode')) zb.classList.remove('is-visible'); }, 3000);
+      }
+      document.getElementById('zen-top-btn').onclick = () => {
+        document.body.classList.add('zen-mode');
+        showZenExitBtn();
+      };
+      document.getElementById('zen-exit-btn').onclick = e => {
+        e.stopPropagation();
+        document.body.classList.remove('zen-mode');
+        document.getElementById('zen-exit-btn').classList.remove('is-visible');
+      };
+      document.getElementById('main-card').addEventListener('click', () => {
+        if (document.body.classList.contains('zen-mode')) showZenExitBtn();
+      });
+      document.querySelectorAll('.fsize-btn').forEach(b => b.onclick = () => { state.fontSize = b.dataset.fsize; saveState(); applyVisuals(); renderTranslations(); });
       document.getElementById('topic-input').oninput = e => { state.topic = e.target.value; saveState(); };
 
       document.getElementById('quote-card-btn').onclick = () => { state.quoteIndex++; saveState(); renderQuote(); };
