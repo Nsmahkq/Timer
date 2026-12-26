@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سُلّم التركيز</title>
+  <!-- Google Fonts: Cairo (Arabic) & Plus Jakarta Sans (English & Tabular Numerals) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Design Tokens: Calm Light Pastel (Default) & Warm Cozy Dark */
+    :root {
+      --bg-page: #FAF7F5;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F4ECE9;
+      --text-main: #2D2626;
+      --text-muted: #7C716E;
+      --border-soft: rgba(45, 38, 38, 0.08);
+      --accent: #E58CA4;
+      --accent-soft: rgba(229, 140, 164, 0.16);
+      --accent-text: #FFFFFF;
+      --shadow-card: 0 10px 34px -16px rgba(90, 62, 70, 0.12);
+      --shadow-pill: 0 6px 18px -6px rgba(90, 62, 70, 0.24);
+      --ring-track: #EDE3DF;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #191617;
+      --bg-card: #231F21;
+      --bg-subtle: #2E292B;
+      --text-main: #F6F0F2;
+      --text-muted: #A99EA2;
+      --border-soft: rgba(246, 240, 242, 0.08);
+      --shadow-card: 0 14px 40px -18px rgba(0, 0, 0, 0.55);
+      --shadow-pill: 0 6px 18px -6px rgba(0, 0, 0, 0.5);
+      --ring-track: #352F32;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    html[dir="rtl"] body {
+      font-family: "Cairo", "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+
+    html[dir="ltr"] body {
+      font-family: "Plus Jakarta Sans", "Cairo", system-ui, sans-serif;
+    }
+
+    .tabular-nums {
+      font-family: "Plus Jakarta Sans", "Cairo", system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .surface-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-soft);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      box-shadow: var(--shadow-pill);
+      transition: transform 0.14s ease, filter 0.2s ease, background-color 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .btn-icon {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      transition: background-color 0.2s ease, transform 0.14s ease, border-color 0.2s ease;
+    }
+
+    .btn-icon:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-icon:active {
+      transform: scale(0.96);
+    }
+
+    /* Ladder Rung Buttons */
+    .rung-btn {
+      border: 1px solid var(--border-soft);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      transition: all 0.18s ease;
+    }
+
+    .rung-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .rung-btn.is-active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 8px 18px -8px var(--accent);
+    }
+
+    .rung-btn.is-done {
+      background-color: var(--accent-soft);
+      color: var(--text-main);
+      border-color: var(--accent);
+    }
+
+    /* Thin SVG Ring */
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.45s linear, stroke 0.25s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Color Swatch Ring */
+    .swatch-selected {
+      outline: 2px solid var(--text-main);
+      outline-offset: 2px;
+    }
+
+    /* Settings Drawer */
+    .drawer-backdrop {
+      background: rgba(20, 16, 18, 0.36);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.24s ease;
+    }
+
+    .drawer-panel {
+      background-color: var(--bg-card);
+      border-inline-start: 1px solid var(--border-soft);
+      box-shadow: -10px 0 36px rgba(0, 0, 0, 0.14);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+
+    html[dir="rtl"] .drawer-panel {
+      left: 0;
+      right: auto;
+      transform: translateX(-100%);
+    }
+
+    html[dir="ltr"] .drawer-panel {
+      right: 0;
+      left: auto;
+      transform: translateX(100%);
+    }
+
+    .drawer-panel.is-open {
+      transform: translateX(0) !important;
+    }
+
+    /* Toast */
+    #toast {
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.88); }
+    }
+    .dot-pulse {
+      animation: gentlePulse 1.8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-8 space-y-5">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl flex items-center justify-center shrink-0" style="background-color: var(--accent-soft); color: var(--accent);">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19h4v-4h4v-4h4V7h3"></path>
+          </svg>
+        </div>
+        <h1 id="app-title" class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">سُلّم التركيز</h1>
+      </div>
+
+      <!-- Header Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Daily Streak Badge -->
+        <div id="streak-badge" class="h-9 px-3 rounded-full flex items-center gap-1.5 text-xs sm:text-sm font-bold tabular-nums surface-subtle" style="color: var(--accent);">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.2c-.3 3.2-2.6 5.2-4.2 7.3C6.1 11.7 5.5 13.7 5.5 15.5a6.5 6.5 0 0 0 13 0c0-2.7-1.4-5.2-3.4-7.1-.2 1.7-.9 2.9-1.9 3.6.4-2.8-.2-6.5-1.2-9.8z"></path>
+          </svg>
+          <span id="streak-text">1 يوم</span>
+        </div>
+
+        <!-- Language Toggle (Displays Current Active Language) -->
+        <button id="lang-btn" type="button" class="btn-icon h-9 px-3.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer">
+          عربي
+        </button>
+
+        <!-- Master Mute Toggle -->
+        <button id="mute-btn" type="button" class="btn-icon w-9 h-9 rounded-full flex items-center justify-center cursor-pointer" aria-label="Sound">
+          <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="theme-btn" type="button" class="btn-icon w-9 h-9 rounded-full flex items-center justify-center cursor-pointer" aria-label="Theme">
+          <svg id="icon-moon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg id="icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <!-- Settings Drawer Toggle -->
+        <button id="settings-btn" type="button" class="btn-icon h-9 px-3 rounded-full flex items-center gap-1.5 text-xs sm:text-sm font-bold cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span id="settings-label" class="hidden sm:inline">إعدادات</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Timer Card -->
+    <main class="surface-card rounded-[2rem] p-6 sm:p-10 text-center">
+      <!-- Status Row -->
+      <div class="flex items-center justify-between gap-2 mb-6 sm:mb-8">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold" style="background-color: var(--accent-soft); color: var(--accent);">
+          <span id="status-dot" class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
+          <span id="mode-badge">تركيز</span>
+        </div>
+        <div id="session-counter" class="text-xs sm:text-sm font-bold tabular-nums" style="color: var(--text-muted);">1 / 23</div>
+      </div>
+
+      <!-- Timer Display Area -->
+      <div class="min-h-[210px] sm:min-h-[250px] flex flex-col items-center justify-center">
+        <!-- Style 1: Editorial Large Digits -->
+        <div id="timer-editorial" class="w-full py-3">
+          <div id="editorial-sub" class="text-xs sm:text-sm font-bold mb-2" style="color: var(--text-muted);">8 د</div>
+          <div id="digits-editorial" class="tabular-nums font-extrabold tracking-tight leading-none select-none text-[5.25rem] sm:text-[7.25rem]" style="color: var(--text-main);">08:00</div>
+          <div id="editorial-next" class="text-xs sm:text-sm font-semibold mt-4" style="color: var(--text-muted);">التالي: 9 د</div>
+        </div>
+
+        <!-- Style 2: Thin Progress Ring -->
+        <div id="timer-ring" class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center hidden">
+          <svg class="w-full h-full" viewBox="0 0 240 240">
+            <circle cx="120" cy="120" r="108" fill="none" stroke="var(--ring-track)" stroke-width="6"></circle>
+            <circle id="ring-progress" class="progress-ring-circle" cx="120" cy="120" r="108" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="ring-sub" class="text-xs font-bold mb-1" style="color: var(--text-muted);">8 د</span>
+            <span id="digits-ring" class="tabular-nums font-extrabold text-5xl sm:text-[3.5rem] tracking-tight leading-none" style="color: var(--text-main);">08:00</span>
+            <span id="ring-next" class="text-xs font-semibold mt-2" style="color: var(--text-muted);">التالي: 9 د</span>
+          </div>
+        </div>
+
+        <!-- Style 3: Soft Horizontal Bar -->
+        <div id="timer-bar" class="w-full max-w-md py-4 hidden">
+          <div id="bar-sub" class="text-xs sm:text-sm font-bold mb-2" style="color: var(--text-muted);">8 د</div>
+          <div id="digits-bar" class="tabular-nums font-extrabold text-6xl sm:text-[5.5rem] tracking-tight leading-none mb-6" style="color: var(--text-main);">08:00</div>
+          <div class="w-full h-2.5 rounded-full overflow-hidden" style="background-color: var(--ring-track);">
+            <div id="soft-bar-fill" class="h-full rounded-full transition-all duration-500 ease-linear" style="width: 100%; background-color: var(--accent);"></div>
+          </div>
+          <div id="bar-next" class="text-xs sm:text-sm font-semibold mt-3" style="color: var(--text-muted);">التالي: 9 د</div>
+        </div>
+      </div>
+
+      <!-- Focus Topic Input -->
+      <div class="max-w-md mx-auto mt-5">
+        <label for="topic-input" id="topic-label" class="block text-xs font-bold mb-2 text-start" style="color: var(--text-muted);">الموضوع</label>
+        <input
+          id="topic-input"
+          type="text"
+          class="w-full px-4 py-3 rounded-2xl text-sm sm:text-base outline-none border transition-all duration-200 focus:ring-2"
+          style="background-color: var(--bg-subtle); border-color: var(--border-soft); color: var(--text-main); --tw-ring-color: var(--accent-soft);"
+          placeholder="موضوع الجلسة"
+        />
+      </div>
+
+      <!-- Timer Controls -->
+      <div class="flex items-center justify-center gap-3 sm:gap-4 mt-7">
+        <button id="reset-btn" type="button" class="btn-icon w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center cursor-pointer" aria-label="Reset">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <path d="M3 3v5h5"></path>
+          </svg>
+        </button>
+
+        <button id="start-btn" type="button" class="btn-primary h-12 sm:h-14 px-8 sm:px-12 rounded-2xl flex items-center justify-center gap-2.5 text-base sm:text-lg font-bold cursor-pointer min-w-[165px]">
+          <svg id="icon-play" class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <svg id="icon-pause" class="w-5 h-5 fill-current hidden" viewBox="0 0 24 24">
+            <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+            <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+          </svg>
+          <span id="start-label">ابدأ</span>
+        </button>
+
+        <button id="next-btn" type="button" class="btn-icon w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center cursor-pointer" aria-label="Next">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 4 15 12 5 20 5 4"></polygon>
+            <line x1="19" y1="5" x2="19" y2="19"></line>
+          </svg>
+        </button>
+      </div>
+    </main>
+
+    <!-- Daily Progress Summary -->
+    <section class="surface-card rounded-[1.75rem] p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h2 id="progress-title" class="text-base sm:text-lg font-bold">التقدّم</h2>
+        <span id="progress-pct" class="tabular-nums text-xl sm:text-2xl font-extrabold" style="color: var(--accent);">0%</span>
+      </div>
+
+      <div class="w-full h-2.5 rounded-full overflow-hidden mb-5" style="background-color: var(--ring-track);">
+        <div id="daily-bar-fill" class="h-full rounded-full transition-all duration-500" style="width: 0%; background-color: var(--accent);"></div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="surface-subtle rounded-2xl p-3.5">
+          <div id="stat-studied-lbl" class="text-xs font-semibold mb-1" style="color: var(--text-muted);">المنجز</div>
+          <div id="stat-studied-val" class="tabular-nums text-lg font-bold">0 د</div>
+        </div>
+        <div class="surface-subtle rounded-2xl p-3.5">
+          <div id="stat-remaining-lbl" class="text-xs font-semibold mb-1" style="color: var(--text-muted);">المتبقي</div>
+          <div id="stat-remaining-val" class="tabular-nums text-lg font-bold">7 س 17 د</div>
+        </div>
+        <div class="surface-subtle rounded-2xl p-3.5">
+          <div id="stat-total-lbl" class="text-xs font-semibold mb-1" style="color: var(--text-muted);">الإجمالي</div>
+          <div id="stat-total-val" class="tabular-nums text-lg font-bold">7 س 17 د</div>
+        </div>
+        <div class="surface-subtle rounded-2xl p-3.5">
+          <div id="stat-completed-lbl" class="text-xs font-semibold mb-1" style="color: var(--text-muted);">الجلسات</div>
+          <div id="stat-completed-val" class="tabular-nums text-lg font-bold" style="color: var(--accent);">0 / 23</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Study Ladder Grid -->
+    <section class="surface-card rounded-[1.75rem] p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <h2 id="ladder-title" class="text-base sm:text-lg font-bold">السّلّم (8 ← 30)</h2>
+        <button id="restart-ladder-btn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition-colors cursor-pointer hover:opacity-85" style="border-color: var(--border-soft); background-color: var(--bg-subtle); color: var(--text-main);">
+          إعادة
+        </button>
+      </div>
+      <div id="ladder-grid" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2.5"></div>
+    </section>
+  </div>
+
+  <!-- Settings Drawer -->
+  <div id="drawer-wrapper" class="fixed inset-0 z-50 hidden">
+    <div id="drawer-backdrop" class="drawer-backdrop absolute inset-0 opacity-0"></div>
+    <aside id="drawer-panel" class="drawer-panel fixed top-0 bottom-0 w-full max-w-sm p-6 overflow-y-auto flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <h3 id="drawer-title" class="text-lg font-extrabold">الإعدادات</h3>
+        <button id="drawer-close" type="button" class="btn-icon w-9 h-9 rounded-full flex items-center justify-center cursor-pointer" aria-label="Close">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Accent Color Picker -->
+      <div class="space-y-2.5">
+        <div id="lbl-accent" class="text-sm font-bold">اللون</div>
+        <div class="flex items-center flex-wrap gap-2.5">
+          <button type="button" data-color="#E58CA4" class="color-swatch w-8 h-8 rounded-full cursor-pointer transition-transform hover:scale-110" style="background:#E58CA4;" aria-label="Rose Pastel"></button>
+          <button type="button" data-color="#B09CD9" class="color-swatch w-8 h-8 rounded-full cursor-pointer transition-transform hover:scale-110" style="background:#B09CD9;" aria-label="Lavender"></button>
+          <button type="button" data-color="#88BFA8" class="color-swatch w-8 h-8 rounded-full cursor-pointer transition-transform hover:scale-110" style="background:#88BFA8;" aria-label="Sage"></button>
+          <button type="button" data-color="#EEAA8E" class="color-swatch w-8 h-8 rounded-full cursor-pointer transition-transform hover:scale-110" style="background:#EEAA8E;" aria-label="Peach"></button>
+          <button type="button" data-color="#8BB8DB" class="color-swatch w-8 h-8 rounded-full cursor-pointer transition-transform hover:scale-110" style="background:#8BB8DB;" aria-label="Sky"></button>
+          <label id="custom-color-trigger" class="relative w-8 h-8 rounded-full flex items-center justify-center cursor-pointer transition-transform hover:scale-110 surface-subtle" aria-label="Custom Color">
+            <svg class="w-4 h-4 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-main);">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+            </svg>
+            <input id="custom-color-input" type="color" value="#E58CA4" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Timer Style Selector -->
+      <div class="space-y-2.5">
+        <div id="lbl-timer-style" class="text-sm font-bold">الشكل</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-style="editorial" class="style-choice py-2.5 px-2 rounded-xl text-xs font-bold border cursor-pointer transition-all">تحريري</button>
+          <button type="button" data-style="ring" class="style-choice py-2.5 px-2 rounded-xl text-xs font-bold border cursor-pointer transition-all">حلقة</button>
+          <button type="button" data-style="bar" class="style-choice py-2.5 px-2 rounded-xl text-xs font-bold border cursor-pointer transition-all">شريط</button>
+        </div>
+      </div>
+
+      <hr style="border-color: var(--border-soft);" />
+
+      <!-- Quick Presets -->
+      <div class="space-y-2.5">
+        <div id="lbl-presets" class="text-sm font-bold">قوالب</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-start="8" data-end="30" data-step="1" data-break="2" class="preset-btn py-2.5 px-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-all surface-subtle">
+            <div class="tabular-nums">8 → 30</div>
+            <div id="preset-1-time" class="font-normal opacity-75 mt-0.5 tabular-nums">7 س 17 د</div>
+          </button>
+          <button type="button" data-start="8" data-end="20" data-step="1" data-break="2" class="preset-btn py-2.5 px-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-all surface-subtle">
+            <div class="tabular-nums">8 → 20</div>
+            <div id="preset-2-time" class="font-normal opacity-75 mt-0.5 tabular-nums">3 س 2 د</div>
+          </button>
+          <button type="button" data-start="5" data-end="25" data-step="1" data-break="2" class="preset-btn py-2.5 px-1.5 rounded-xl text-xs font-bold border cursor-pointer transition-all surface-subtle">
+            <div class="tabular-nums">5 → 25</div>
+            <div id="preset-3-time" class="font-normal opacity-75 mt-0.5 tabular-nums">5 س 15 د</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Custom Ladder Inputs -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="cfg-start" id="lbl-start" class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">البداية</label>
+          <input id="cfg-start" type="number" min="1" max="120" class="w-full px-3 py-2.5 rounded-xl text-sm tabular-nums font-bold outline-none border surface-subtle" style="color: var(--text-main);" />
+        </div>
+        <div>
+          <label for="cfg-end" id="lbl-end" class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">النهاية</label>
+          <input id="cfg-end" type="number" min="1" max="180" class="w-full px-3 py-2.5 rounded-xl text-sm tabular-nums font-bold outline-none border surface-subtle" style="color: var(--text-main);" />
+        </div>
+        <div>
+          <label for="cfg-step" id="lbl-step" class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">الزيادة</label>
+          <input id="cfg-step" type="number" min="1" max="30" class="w-full px-3 py-2.5 rounded-xl text-sm tabular-nums font-bold outline-none border surface-subtle" style="color: var(--text-main);" />
+        </div>
+        <div>
+          <label for="cfg-break" id="lbl-break" class="block text-xs font-semibold mb-1.5" style="color: var(--text-muted);">الراحة</label>
+          <input id="cfg-break" type="number" min="0" max="30" class="w-full px-3 py-2.5 rounded-xl text-sm tabular-nums font-bold outline-none border surface-subtle" style="color: var(--text-main);" />
+        </div>
+      </div>
+
+      <!-- Auto Toggles -->
+      <div class="space-y-3">
+        <label class="flex items-center justify-between cursor-pointer gap-2">
+          <span id="lbl-auto-break" class="text-sm font-semibold">راحة تلقائية</span>
+          <input id="cfg-auto-break" type="checkbox" class="w-5 h-5 cursor-pointer rounded" style="accent-color: var(--accent);" />
+        </label>
+        <label class="flex items-center justify-between cursor-pointer gap-2">
+          <span id="lbl-auto-next" class="text-sm font-semibold">جلسة تلقائية</span>
+          <input id="cfg-auto-next" type="checkbox" class="w-5 h-5 cursor-pointer rounded" style="accent-color: var(--accent);" />
+        </label>
+      </div>
+
+      <hr style="border-color: var(--border-soft);" />
+
+      <!-- Sound Settings -->
+      <div class="space-y-3.5">
+        <div class="flex items-center justify-between">
+          <span id="lbl-sound-section" class="text-sm font-bold">الصوت</span>
+          <div class="flex items-center gap-2">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <span id="lbl-tick-tock" class="text-xs font-semibold" style="color: var(--text-muted);">تيك-توك</span>
+              <input id="cfg-tick-tock" type="checkbox" class="w-4 h-4 cursor-pointer rounded" style="accent-color: var(--accent);" />
+            </label>
+            <button id="preview-tick-btn" type="button" class="btn-icon w-7 h-7 rounded-lg flex items-center justify-center shrink-0 cursor-pointer" aria-label="Preview Tick-Tock">
+              <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <!-- Session Start Tone -->
+          <div class="flex items-center justify-between gap-2">
+            <label for="cfg-tone-start" id="lbl-tone-start" class="text-xs font-semibold shrink-0 w-24" style="color: var(--text-muted);">بدء الجلسة</label>
+            <div class="flex items-center gap-1.5 flex-1">
+              <select id="cfg-tone-start" class="w-full px-2.5 py-2 rounded-xl text-xs font-bold outline-none border surface-subtle cursor-pointer" style="color: var(--text-main);"></select>
+              <button type="button" data-preview="cfg-tone-start" class="preview-tone-btn btn-icon w-8 h-8 rounded-xl flex items-center justify-center shrink-0 cursor-pointer" aria-label="Preview">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Session End Tone -->
+          <div class="flex items-center justify-between gap-2">
+            <label for="cfg-tone-end" id="lbl-tone-end" class="text-xs font-semibold shrink-0 w-24" style="color: var(--text-muted);">انتهاء الجلسة</label>
+            <div class="flex items-center gap-1.5 flex-1">
+              <select id="cfg-tone-end" class="w-full px-2.5 py-2 rounded-xl text-xs font-bold outline-none border surface-subtle cursor-pointer" style="color: var(--text-main);"></select>
+              <button type="button" data-preview="cfg-tone-end" class="preview-tone-btn btn-icon w-8 h-8 rounded-xl flex items-center justify-center shrink-0 cursor-pointer" aria-label="Preview">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Break Start Tone -->
+          <div class="flex items-center justify-between gap-2">
+            <label for="cfg-tone-break-start" id="lbl-tone-break-start" class="text-xs font-semibold shrink-0 w-24" style="color: var(--text-muted);">بدء الاستراحة</label>
+            <div class="flex items-center gap-1.5 flex-1">
+              <select id="cfg-tone-break-start" class="w-full px-2.5 py-2 rounded-xl text-xs font-bold outline-none border surface-subtle cursor-pointer" style="color: var(--text-main);"></select>
+              <button type="button" data-preview="cfg-tone-break-start" class="preview-tone-btn btn-icon w-8 h-8 rounded-xl flex items-center justify-center shrink-0 cursor-pointer" aria-label="Preview">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Break End Tone -->
+          <div class="flex items-center justify-between gap-2">
+            <label for="cfg-tone-break-end" id="lbl-tone-break-end" class="text-xs font-semibold shrink-0 w-24" style="color: var(--text-muted);">انتهاء الاستراحة</label>
+            <div class="flex items-center gap-1.5 flex-1">
+              <select id="cfg-tone-break-end" class="w-full px-2.5 py-2 rounded-xl text-xs font-bold outline-none border surface-subtle cursor-pointer" style="color: var(--text-main);"></select>
+              <button type="button" data-preview="cfg-tone-break-end" class="preview-tone-btn btn-icon w-8 h-8 rounded-xl flex items-center justify-center shrink-0 cursor-pointer" aria-label="Preview">
+                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary & Apply -->
+      <div class="mt-auto pt-2 space-y-3">
+        <div id="cfg-summary" class="text-center text-xs font-bold py-2.5 rounded-xl surface-subtle tabular-nums" style="color: var(--accent);">
+          23 جلسة • 7 س 17 د
+        </div>
+        <button id="apply-cfg-btn" type="button" class="btn-primary w-full py-3.5 rounded-2xl text-sm font-bold cursor-pointer">
+          تطبيق
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold shadow-lg opacity-0 pointer-events-none translate-y-3" style="background-color: var(--text-main); color: var(--bg-card);"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'stepup_ladder_v4';
+      const PRESET_COLORS = ['#E58CA4', '#B09CD9', '#88BFA8', '#EEAA8E', '#8BB8DB'];
+
+      // Strict Bilingual Dictionary (Zero language mixing)
+      const i18n = {
+        ar: {
+          dir: 'rtl',
+          langBtn: 'عربي',
+          appTitle: 'سُلّم التركيز',
+          streakText: function (n) { return n + ' يوم'; },
+          settingsLabel: 'إعدادات',
+          modeFocus: 'تركيز',
+          modeBreak: 'راحة',
+          minLabel: function (m) { return m + ' د'; },
+          nextLabel: function (m) { return 'التالي: ' + m + ' د'; },
+          lastRung: 'الأخيرة',
+          topicLabel: 'الموضوع',
+          topicPlaceholder: 'موضوع الجلسة',
+          start: 'ابدأ',
+          pause: 'إيقاف',
+          resume: 'استئناف',
+          progressTitle: 'التقدّم',
+          studied: 'المنجز',
+          remaining: 'المتبقي',
+          fullLadder: 'الإجمالي',
+          completed: 'الجلسات',
+          ladderTitle: function (s, e) { return 'السّلّم (' + s + ' ← ' + e + ')'; },
+          restartLadder: 'إعادة',
+          drawerTitle: 'الإعدادات',
+          lblAccent: 'اللون',
+          lblTimerStyle: 'الشكل',
+          styleEditorial: 'تحريري',
+          styleRing: 'حلقة',
+          styleBar: 'شريط',
+          lblPresets: 'قوالب',
+          lblStart: 'البداية',
+          lblEnd: 'النهاية',
+          lblStep: 'الزيادة',
+          lblBreak: 'الراحة',
+          lblAutoBreak: 'راحة تلقائية',
+          lblAutoNext: 'جلسة تلقائية',
+          lblSoundSection: 'الصوت',
+          lblTickTock: 'تيك-توك',
+          lblToneStart: 'بدء الجلسة',
+          lblToneEnd: 'انتهاء الجلسة',
+          lblToneBreakStart: 'بدء الاستراحة',
+          lblToneBreakEnd: 'انتهاء الاستراحة',
+          tones: {
+            drop: 'قطرة ناعمة',
+            bell: 'جرس زجاجي',
+            wood: 'رنين خشبي',
+            dew: 'ندى الصباح',
+            velvet: 'نبضة مخملية',
+            paper: 'لمسة ورق',
+            ceramic: 'فنجان خزف',
+            ripple: 'موجة هادئة',
+            knock: 'طرقة خفيفة',
+            harp: 'وتر ناعم',
+            rain: 'نقطة مطر',
+            airy: 'رنين هوائي',
+            doubleSoft: 'تنبيه مزدوج ناعم',
+            breath: 'نفس عميق',
+            horizon: 'إشارة أفق'
+          },
+          applyBtn: 'تطبيق',
+          fmtHM: function (min) {
+            const h = Math.floor(min / 60);
+            const m = min % 60;
+            return h === 0 ? m + ' د' : h + ' س ' + m + ' د';
+          },
+          rungUnit: function (m) { return m + ' د'; },
+          summaryText: function (c, t) { return c + ' جلسة • ' + i18n.ar.fmtHM(t); },
+          toastSaved: 'تم الحفظ',
+          toastRestarted: 'تمت الإعادة',
+          toastMuted: 'مكتوم',
+          toastUnmuted: 'الصوت مفعّل',
+          toastFocusDone: 'اكتملت الجلسة',
+          toastBreakDone: 'انتهت الراحة',
+          toastAllDone: 'اكتمل السّلّم'
+        },
+        en: {
+          dir: 'ltr',
+          langBtn: 'English',
+          appTitle: 'StepUp Ladder',
+          streakText: function (n) { return n + 'd'; },
+          settingsLabel: 'Settings',
+          modeFocus: 'Focus',
+          modeBreak: 'Break',
+          minLabel: function (m) { return m + 'm'; },
+          nextLabel: function (m) { return 'Next: ' + m + 'm'; },
+          lastRung: 'Final',
+          topicLabel: 'Topic',
+          topicPlaceholder: 'Current topic',
+          start: 'Start',
+          pause: 'Pause',
+          resume: 'Resume',
+          progressTitle: 'Progress',
+          studied: 'Studied',
+          remaining: 'Remaining',
+          fullLadder: 'Total',
+          completed: 'Completed',
+          ladderTitle: function (s, e) { return 'Ladder (' + s + ' → ' + e + ')'; },
+          restartLadder: 'Reset',
+          drawerTitle: 'Settings',
+          lblAccent: 'Color',
+          lblTimerStyle: 'Style',
+          styleEditorial: 'Editorial',
+          styleRing: 'Ring',
+          styleBar: 'Bar',
+          lblPresets: 'Presets',
+          lblStart: 'Start',
+          lblEnd: 'End',
+          lblStep: 'Step',
+          lblBreak: 'Break',
+          lblAutoBreak: 'Auto break',
+          lblAutoNext: 'Auto next',
+          lblSoundSection: 'Sound',
+          lblTickTock: 'Tick-tock',
+          lblToneStart: 'Session start',
+          lblToneEnd: 'Session end',
+          lblToneBreakStart: 'Break start',
+          lblToneBreakEnd: 'Break end',
+          tones: {
+            drop: 'Soft Drop',
+            bell: 'Glass Bell',
+            wood: 'Warm Wood',
+            dew: 'Morning Dew',
+            velvet: 'Velvet Pulse',
+            paper: 'Paper Tap',
+            ceramic: 'Ceramic Cup',
+            ripple: 'Calm Ripple',
+            knock: 'Soft Knock',
+            harp: 'Gentle Harp',
+            rain: 'Rain Tap',
+            airy: 'Airy Chime',
+            doubleSoft: 'Double Soft',
+            breath: 'Deep Breath',
+            horizon: 'Horizon Ping'
+          },
+          applyBtn: 'Apply',
+          fmtHM: function (min) {
+            const h = Math.floor(min / 60);
+            const m = min % 60;
+            return h === 0 ? m + 'm' : h + 'h ' + m + 'm';
+          },
+          rungUnit: function (m) { return m + 'm'; },
+          summaryText: function (c, t) { return c + ' sessions • ' + i18n.en.fmtHM(t); },
+          toastSaved: 'Saved',
+          toastRestarted: 'Reset',
+          toastMuted: 'Muted',
+          toastUnmuted: 'Unmuted',
+          toastFocusDone: 'Session done',
+          toastBreakDone: 'Break done',
+          toastAllDone: 'Ladder complete'
+        }
+      };
+
+      const defaultState = {
+        lang: 'ar',
+        theme: 'light',
+        accent: '#E58CA4',
+        timerStyle: 'editorial',
+        muted: false,
+        topic: '',
+        startMin: 8,
+        endMin: 30,
+        stepMin: 1,
+        breakMin: 2,
+        autoBreak: true,
+        autoNext: false,
+        tickTock: false,
+        toneStart: 'drop',
+        toneEnd: 'bell',
+        toneBreakStart: 'wood',
+        toneBreakEnd: 'doubleSoft',
+        currentIndex: 0,
+        completedIndices: [],
+        phase: 'focus',
+        secondsLeft: 8 * 60,
+        streakCount: 1,
+        lastActiveDate: null
+      };
+
+      let state = loadState();
+      let timerId = null;
+      let isRunning = false;
+      let audioCtx = null;
+      let toastTimer = null;
+      let tickPhase = false;
+      let noiseBuffer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return Object.assign({}, defaultState);
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign({}, defaultState, parsed);
+          if (typeof merged.secondsLeft !== 'number' || isNaN(merged.secondsLeft) || merged.secondsLeft < 0) {
+            merged.secondsLeft = (Number(merged.startMin) || 8) * 60;
+          }
+          if (!Array.isArray(merged.completedIndices)) {
+            merged.completedIndices = [];
+          }
+          return merged;
+        } catch (err) {
+          return Object.assign({}, defaultState);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function getLocalDateKey(dateObj) {
+        const d = dateObj || new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function updateDailyStreak() {
+        const today = getLocalDateKey(new Date());
+        if (state.lastActiveDate === today) return;
+        const yesterdayDate = new Date();
+        yesterdayDate.setDate(yesterdayDate.getDate() - 1);
+        const yesterday = getLocalDateKey(yesterdayDate);
+
+        if (state.lastActiveDate === yesterday) {
+          state.streakCount = (Number(state.streakCount) || 1) + 1;
+        } else {
+          state.streakCount = 1;
+        }
+        state.lastActiveDate = today;
+        saveState();
+      }
+
+      function getLadder() {
+        const list = [];
+        const s = Math.max(1, Number(state.startMin) || 8);
+        const e = Math.max(s, Number(state.endMin) || 30);
+        const st = Math.max(1, Number(state.stepMin) || 1);
+        for (let m = s; m <= e; m += st) {
+          list.push(m);
+        }
+        return list.length > 0 ? list : [8];
+      }
+
+      function getCurrentPhaseTotalSeconds() {
+        const ladder = getLadder();
+        const safeIdx = Math.max(0, Math.min(ladder.length - 1, state.currentIndex));
+        if (state.phase === 'break') {
+          return Math.max(0, Number(state.breakMin) || 0) * 60;
+        }
+        return ladder[safeIdx] * 60;
+      }
+
+      function formatClock(totalSeconds) {
+        const s = Math.max(0, Math.floor(totalSeconds));
+        const mins = Math.floor(s / 60);
+        const secs = s % 60;
+        return String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      }
+
+      function hexToRgba(hex, alpha) {
+        const clean = String(hex || '#E58CA4').replace('#', '');
+        if (clean.length !== 6) return 'rgba(229, 140, 164, ' + alpha + ')';
+        const r = parseInt(clean.substring(0, 2), 16);
+        const g = parseInt(clean.substring(2, 4), 16);
+        const b = parseInt(clean.substring(4, 6), 16);
+        if (isNaN(r) || isNaN(g) || isNaN(b)) return 'rgba(229, 140, 164, ' + alpha + ')';
+        return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
+      }
+
+      function showToast(message) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.remove('opacity-0', 'translate-y-3');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('opacity-0', 'translate-y-3');
+        }, 2000);
+      }
+
+      function applyVisualTokens() {
+        const root = document.documentElement;
+        root.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
+        root.style.setProperty('--accent', state.accent);
+        root.style.setProperty('--accent-soft', hexToRgba(state.accent, state.theme === 'dark' ? 0.24 : 0.16));
+
+        document.getElementById('icon-moon').classList.toggle('hidden', state.theme === 'dark');
+        document.getElementById('icon-sun').classList.toggle('hidden', state.theme !== 'dark');
+
+        document.getElementById('icon-sound-on').classList.toggle('hidden', !!state.muted);
+        document.getElementById('icon-sound-off').classList.toggle('hidden', !state.muted);
+
+        const activeHex = String(state.accent || '').toUpperCase();
+        const isPreset = PRESET_COLORS.some(function (c) { return c.toUpperCase() === activeHex; });
+        document.querySelectorAll('.color-swatch').forEach(function (btn) {
+          const match = btn.dataset.color.toUpperCase() === activeHex;
+          btn.classList.toggle('swatch-selected', match);
+        });
+        const customTrigger = document.getElementById('custom-color-trigger');
+        if (customTrigger) {
+          customTrigger.classList.toggle('swatch-selected', !isPreset);
+        }
+        const customInput = document.getElementById('custom-color-input');
+        if (customInput) customInput.value = state.accent;
+      }
+
+      function applyTimerStyle() {
+        const style = state.timerStyle || 'editorial';
+        document.getElementById('timer-editorial').classList.toggle('hidden', style !== 'editorial');
+        document.getElementById('timer-ring').classList.toggle('hidden', style !== 'ring');
+        document.getElementById('timer-bar').classList.toggle('hidden', style !== 'bar');
+
+        document.querySelectorAll('.style-choice').forEach(function (btn) {
+          const active = btn.dataset.style === style;
+          btn.style.backgroundColor = active ? 'var(--accent)' : 'var(--bg-subtle)';
+          btn.style.color = active ? '#FFFFFF' : 'var(--text-main)';
+          btn.style.borderColor = active ? 'transparent' : 'var(--border-soft)';
+        });
+      }
+
+      // ---- Web Audio API Engine (iOS/Safari Safe) ----
+      function unlockAudio() {
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (err) {
+          // Ignore audio unlock errors
+        }
+      }
+
+      function getNoiseBuffer() {
+        if (!audioCtx) return null;
+        if (!noiseBuffer) {
+          const sampleRate = audioCtx.sampleRate || 44100;
+          const length = Math.floor(sampleRate * 0.05);
+          noiseBuffer = audioCtx.createBuffer(1, length, sampleRate);
+          const data = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < length; i += 1) {
+            data[i] = Math.random() * 2 - 1;
+          }
+        }
+        return noiseBuffer;
+      }
+
+      function playTickTock(forcePreview) {
+        if (!forcePreview && (state.muted || !state.tickTock || state.phase !== 'focus')) return;
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const buf = getNoiseBuffer();
+          if (!buf) return;
+
+          const now = audioCtx.currentTime;
+          const isTick = !tickPhase;
+          tickPhase = !tickPhase;
+
+          const source = audioCtx.createBufferSource();
+          source.buffer = buf;
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(isTick ? 2600 : 1800, now);
+          filter.Q.setValueAtTime(isTick ? 4.5 : 4.0, now);
+
+          const gain = audioCtx.createGain();
+          const duration = isTick ? 0.018 : 0.022;
+          const peakVol = isTick ? 0.12 : 0.095;
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(peakVol, now + 0.002);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          source.connect(filter);
+          filter.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          source.start(now);
+          source.stop(now + duration + 0.008);
+        } catch (err) {
+          // Ignore audio errors
+        }
+      }
+
+      function playTone(toneKey, forcePreview) {
+        if (!forcePreview && state.muted) return;
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+
+          function makePing(freq, startOffset, duration, vol, type, endFreq) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type || 'sine';
+            osc.frequency.setValueAtTime(freq, now + startOffset);
+            if (endFreq) {
+              osc.frequency.exponentialRampToValueAtTime(endFreq, now + startOffset + duration);
+            }
+            gain.gain.setValueAtTime(0.0001, now + startOffset);
+            gain.gain.linearRampToValueAtTime(vol, now + startOffset + 0.018);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + startOffset);
+            osc.stop(now + startOffset + duration + 0.04);
+          }
+
+          switch (toneKey) {
+            case 'drop': // Soft Drop
+              makePing(520, 0, 0.24, 0.12, 'sine', 780);
+              break;
+            case 'bell': // Glass Bell
+              makePing(987.77, 0, 0.65, 0.09, 'sine');
+              makePing(1975.53, 0, 0.35, 0.03, 'sine');
+              break;
+            case 'wood': // Warm Wood
+              makePing(420, 0, 0.18, 0.14, 'triangle', 310);
+              break;
+            case 'dew': // Morning Dew
+              makePing(660, 0, 0.22, 0.08, 'sine');
+              makePing(990, 0.12, 0.42, 0.06, 'sine');
+              break;
+            case 'velvet': // Velvet Pulse
+              makePing(392, 0, 0.26, 0.09, 'sine');
+              makePing(392, 0.24, 0.28, 0.08, 'sine');
+              break;
+            case 'paper': // Paper Tap
+              makePing(300, 0, 0.09, 0.1, 'triangle', 160);
+              break;
+            case 'ceramic': // Ceramic Cup
+              makePing(1240, 0, 0.26, 0.065, 'sine', 1180);
+              makePing(2480, 0, 0.12, 0.02, 'sine');
+              break;
+            case 'ripple': // Calm Ripple
+              makePing(523.25, 0, 0.45, 0.075, 'sine', 659.25);
+              makePing(783.99, 0.18, 0.45, 0.04, 'sine');
+              break;
+            case 'knock': // Soft Knock
+              makePing(260, 0, 0.09, 0.13, 'triangle', 150);
+              makePing(240, 0.14, 0.09, 0.11, 'triangle', 140);
+              break;
+            case 'harp': // Gentle Harp
+              makePing(523.25, 0, 0.55, 0.07, 'sine');
+              makePing(659.25, 0.08, 0.55, 0.06, 'sine');
+              makePing(783.99, 0.16, 0.65, 0.055, 'sine');
+              break;
+            case 'rain': // Rain Tap
+              makePing(760, 0, 0.14, 0.07, 'sine', 490);
+              break;
+            case 'airy': // Airy Chime
+              makePing(880, 0, 0.72, 0.055, 'sine');
+              makePing(1318.5, 0.06, 0.62, 0.04, 'sine');
+              break;
+            case 'doubleSoft': // Double Soft
+              makePing(587.33, 0, 0.22, 0.08, 'sine');
+              makePing(587.33, 0.22, 0.26, 0.075, 'sine');
+              break;
+            case 'breath': // Deep Breath
+              makePing(293.66, 0, 0.85, 0.085, 'sine', 329.63);
+              break;
+            case 'horizon': // Horizon Ping
+              makePing(440, 0, 0.52, 0.08, 'sine');
+              makePing(659.25, 0.2, 0.68, 0.055, 'sine');
+              break;
+            default:
+              makePing(587.33, 0, 0.45, 0.08, 'sine');
+          }
+        } catch (err) {
+          // Ignore audio errors
+        }
+      }
+
+      function playSoftBreakWarning() {
+        if (state.muted) return;
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const now = audioCtx.currentTime;
+          [0, 0.22].forEach(function (offset) {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(660, now + offset);
+            gain.gain.setValueAtTime(0.0001, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.055, now + offset + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.14);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.16);
+          });
+        } catch (err) {
+          // Ignore audio errors
+        }
+      }
+
+      function populateToneSelects() {
+        const t = i18n[state.lang] || i18n.ar;
+        const map = [
+          { id: 'cfg-tone-start', val: state.toneStart || 'drop' },
+          { id: 'cfg-tone-end', val: state.toneEnd || 'bell' },
+          { id: 'cfg-tone-break-start', val: state.toneBreakStart || 'wood' },
+          { id: 'cfg-tone-break-end', val: state.toneBreakEnd || 'doubleSoft' }
+        ];
+        map.forEach(function (item) {
+          const sel = document.getElementById(item.id);
+          if (!sel) return;
+          sel.innerHTML = '';
+          Object.keys(t.tones).forEach(function (key) {
+            const opt = document.createElement('option');
+            opt.value = key;
+            opt.textContent = t.tones[key];
+            sel.appendChild(opt);
+          });
+          sel.value = t.tones[item.val] ? item.val : 'bell';
+        });
+      }
+
+      function renderTranslations() {
+        const t = i18n[state.lang] || i18n.ar;
+        const ladder = getLadder();
+
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = t.dir;
+
+        document.getElementById('lang-btn').textContent = t.langBtn;
+        document.getElementById('app-title').textContent = t.appTitle;
+        document.getElementById('streak-text').textContent = t.streakText(state.streakCount || 1);
+        document.getElementById('settings-label').textContent = t.settingsLabel;
+        document.getElementById('topic-label').textContent = t.topicLabel;
+        document.getElementById('topic-input').placeholder = t.topicPlaceholder;
+
+        document.getElementById('progress-title').textContent = t.progressTitle;
+        document.getElementById('stat-studied-lbl').textContent = t.studied;
+        document.getElementById('stat-remaining-lbl').textContent = t.remaining;
+        document.getElementById('stat-total-lbl').textContent = t.fullLadder;
+        document.getElementById('stat-completed-lbl').textContent = t.completed;
+
+        document.getElementById('ladder-title').textContent = t.ladderTitle(ladder[0], ladder[ladder.length - 1]);
+        document.getElementById('restart-ladder-btn').textContent = t.restartLadder;
+
+        document.getElementById('drawer-title').textContent = t.drawerTitle;
+        document.getElementById('lbl-accent').textContent = t.lblAccent;
+        document.getElementById('lbl-timer-style').textContent = t.lblTimerStyle;
+        document.querySelector('[data-style="editorial"]').textContent = t.styleEditorial;
+        document.querySelector('[data-style="ring"]').textContent = t.styleRing;
+        document.querySelector('[data-style="bar"]').textContent = t.styleBar;
+        document.getElementById('lbl-presets').textContent = t.lblPresets;
+        document.getElementById('preset-1-time').textContent = t.fmtHM(437);
+        document.getElementById('preset-2-time').textContent = t.fmtHM(182);
+        document.getElementById('preset-3-time').textContent = t.fmtHM(315);
+        document.getElementById('lbl-start').textContent = t.lblStart;
+        document.getElementById('lbl-end').textContent = t.lblEnd;
+        document.getElementById('lbl-step').textContent = t.lblStep;
+        document.getElementById('lbl-break').textContent = t.lblBreak;
+        document.getElementById('lbl-auto-break').textContent = t.lblAutoBreak;
+        document.getElementById('lbl-auto-next').textContent = t.lblAutoNext;
+        document.getElementById('lbl-sound-section').textContent = t.lblSoundSection;
+        document.getElementById('lbl-tick-tock').textContent = t.lblTickTock;
+        document.getElementById('lbl-tone-start').textContent = t.lblToneStart;
+        document.getElementById('lbl-tone-end').textContent = t.lblToneEnd;
+        document.getElementById('lbl-tone-break-start').textContent = t.lblToneBreakStart;
+        document.getElementById('lbl-tone-break-end').textContent = t.lblToneBreakEnd;
+        populateToneSelects();
+        document.getElementById('apply-cfg-btn').textContent = t.applyBtn;
+      }
+
+      function renderTimerDisplay() {
+        const t = i18n[state.lang] || i18n.ar;
+        const ladder = getLadder();
+        const safeIdx = Math.max(0, Math.min(ladder.length - 1, state.currentIndex));
+        const currentMin = ladder[safeIdx];
+        const nextMin = ladder[safeIdx + 1];
+        const clock = formatClock(state.secondsLeft);
+
+        document.getElementById('digits-editorial').textContent = clock;
+        document.getElementById('digits-ring').textContent = clock;
+        document.getElementById('digits-bar').textContent = clock;
+
+        const subText = state.phase === 'break' ? t.modeBreak : t.minLabel(currentMin);
+        const nextText = state.phase === 'break'
+          ? t.minLabel(currentMin)
+          : (nextMin ? t.nextLabel(nextMin) : t.lastRung);
+
+        document.getElementById('editorial-sub').textContent = subText;
+        document.getElementById('ring-sub').textContent = subText;
+        document.getElementById('bar-sub').textContent = subText;
+
+        document.getElementById('editorial-next').textContent = nextText;
+        document.getElementById('ring-next').textContent = nextText;
+        document.getElementById('bar-next').textContent = nextText;
+
+        document.getElementById('mode-badge').textContent = state.phase === 'break' ? t.modeBreak : t.modeFocus;
+        document.getElementById('session-counter').textContent = (safeIdx + 1) + ' / ' + ladder.length;
+        document.getElementById('status-dot').classList.toggle('dot-pulse', isRunning);
+
+        document.getElementById('icon-play').classList.toggle('hidden', isRunning);
+        document.getElementById('icon-pause').classList.toggle('hidden', !isRunning);
+
+        const phaseTotal = getCurrentPhaseTotalSeconds();
+        const startText = isRunning
+          ? t.pause
+          : (state.secondsLeft < phaseTotal && state.secondsLeft > 0 ? t.resume : t.start);
+        document.getElementById('start-label').textContent = startText;
+
+        const ratio = phaseTotal > 0 ? Math.max(0, Math.min(1, state.secondsLeft / phaseTotal)) : 0;
+        const circumference = 2 * Math.PI * 108;
+        const ringEl = document.getElementById('ring-progress');
+        ringEl.style.strokeDasharray = String(circumference);
+        ringEl.style.strokeDashoffset = String(circumference * (1 - ratio));
+        document.getElementById('soft-bar-fill').style.width = (ratio * 100) + '%';
+
+        document.title = isRunning ? (clock + ' — ' + t.appTitle) : t.appTitle;
+      }
+
+      function renderProgressAndGrid() {
+        const t = i18n[state.lang] || i18n.ar;
+        const ladder = getLadder();
+        const totalMin = ladder.reduce(function (a, b) { return a + b; }, 0);
+        const doneSet = new Set(state.completedIndices.filter(function (idx) {
+          return idx >= 0 && idx < ladder.length;
+        }));
+        let studiedMin = 0;
+        doneSet.forEach(function (idx) { studiedMin += ladder[idx]; });
+        const remainingMin = Math.max(0, totalMin - studiedMin);
+        const pct = totalMin > 0 ? Math.round((studiedMin / totalMin) * 100) : 0;
+
+        document.getElementById('progress-pct').textContent = pct + '%';
+        document.getElementById('daily-bar-fill').style.width = pct + '%';
+        document.getElementById('stat-studied-val').textContent = t.fmtHM(studiedMin);
+        document.getElementById('stat-remaining-val').textContent = t.fmtHM(remainingMin);
+        document.getElementById('stat-total-val').textContent = t.fmtHM(totalMin);
+        document.getElementById('stat-completed-val').textContent = doneSet.size + ' / ' + ladder.length;
+
+        const grid = document.getElementById('ladder-grid');
+        grid.innerHTML = '';
+        ladder.forEach(function (mins, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isActive = idx === state.currentIndex && state.phase === 'focus';
+          const isDone = doneSet.has(idx);
+          btn.className = 'rung-btn rounded-2xl py-2.5 px-2 flex flex-col items-center justify-center cursor-pointer ' +
+            (isActive ? 'is-active ' : '') +
+            (!isActive && isDone ? 'is-done' : '');
+          btn.innerHTML =
+            '<span class="tabular-nums text-sm sm:text-base font-extrabold leading-tight">' + t.rungUnit(mins) + '</span>' +
+            '<span class="tabular-nums text-[10px] opacity-75 mt-0.5">#' + (idx + 1) + '</span>';
+          btn.addEventListener('click', function () {
+            jumpToRung(idx);
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderAll() {
+        applyVisualTokens();
+        renderTranslations();
+        applyTimerStyle();
+        renderTimerDisplay();
+        renderProgressAndGrid();
+        document.getElementById('topic-input').value = state.topic || '';
+      }
+
+      function pauseTimer() {
+        if (timerId !== null) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        isRunning = false;
+        renderTimerDisplay();
+      }
+
+      function startTimer() {
+        if (isRunning) return;
+        unlockAudio();
+        const phaseTotal = getCurrentPhaseTotalSeconds();
+        if (state.secondsLeft === phaseTotal) {
+          playTone(state.phase === 'break' ? state.toneBreakStart : state.toneStart, false);
+        }
+        isRunning = true;
+        renderTimerDisplay();
+        timerId = setInterval(function () {
+          if (state.secondsLeft > 1) {
+            state.secondsLeft -= 1;
+            if (state.phase === 'focus') {
+              playTickTock();
+            } else if (state.phase === 'break' && state.secondsLeft === 10) {
+              playSoftBreakWarning();
+            }
+            renderTimerDisplay();
+          } else {
+            state.secondsLeft = 0;
+            renderTimerDisplay();
+            handlePhaseComplete();
+          }
+        }, 1000);
+      }
+
+      function toggleTimer() {
+        if (isRunning) pauseTimer();
+        else startTimer();
+      }
+
+      function resetCurrentPhase() {
+        pauseTimer();
+        state.secondsLeft = getCurrentPhaseTotalSeconds();
+        saveState();
+        renderTimerDisplay();
+      }
+
+      function jumpToRung(index) {
+        const ladder = getLadder();
+        pauseTimer();
+        state.currentIndex = Math.max(0, Math.min(ladder.length - 1, index));
+        state.phase = 'focus';
+        state.secondsLeft = ladder[state.currentIndex] * 60;
+        saveState();
+        renderTimerDisplay();
+        renderProgressAndGrid();
+      }
+
+      function handlePhaseComplete() {
+        const t = i18n[state.lang] || i18n.ar;
+        const ladder = getLadder();
+        pauseTimer();
+
+        if (state.phase === 'focus') {
+          playTone(state.toneEnd, false);
+          updateDailyStreak();
+          if (!state.completedIndices.includes(state.currentIndex)) {
+            state.completedIndices.push(state.currentIndex);
+          }
+
+          if (state.currentIndex >= ladder.length - 1) {
+            showToast(t.toastAllDone);
+            saveState();
+            renderProgressAndGrid();
+            renderTimerDisplay();
+            return;
+          }
+
+          state.currentIndex += 1;
+          if (state.breakMin > 0) {
+            state.phase = 'break';
+            state.secondsLeft = state.breakMin * 60;
+            showToast(t.toastFocusDone);
+            saveState();
+            renderProgressAndGrid();
+            renderTimerDisplay();
+            if (state.autoBreak) startTimer();
+          } else {
+            state.phase = 'focus';
+            state.secondsLeft = ladder[state.currentIndex] * 60;
+            showToast(t.toastFocusDone);
+            saveState();
+            renderProgressAndGrid();
+            renderTimerDisplay();
+            if (state.autoNext) startTimer();
+          }
+        } else {
+          playTone(state.toneBreakEnd, false);
+          state.phase = 'focus';
+          state.secondsLeft = ladder[state.currentIndex] * 60;
+          showToast(t.toastBreakDone);
+          saveState();
+          renderProgressAndGrid();
+          renderTimerDisplay();
+          if (state.autoNext) startTimer();
+        }
+      }
+
+      function skipNext() {
+        const ladder = getLadder();
+        pauseTimer();
+        if (state.phase === 'break') {
+          state.phase = 'focus';
+          state.secondsLeft = ladder[state.currentIndex] * 60;
+        } else {
+          if (!state.completedIndices.includes(state.currentIndex)) {
+            state.completedIndices.push(state.currentIndex);
+          }
+          if (state.currentIndex < ladder.length - 1) {
+            state.currentIndex += 1;
+          }
+          state.phase = 'focus';
+          state.secondsLeft = ladder[state.currentIndex] * 60;
+        }
+        saveState();
+        renderProgressAndGrid();
+        renderTimerDisplay();
+      }
+
+      function restartLadder() {
+        const ladder = getLadder();
+        pauseTimer();
+        state.currentIndex = 0;
+        state.completedIndices = [];
+        state.phase = 'focus';
+        state.secondsLeft = ladder[0] * 60;
+        saveState();
+        renderProgressAndGrid();
+        renderTimerDisplay();
+        showToast((i18n[state.lang] || i18n.ar).toastRestarted);
+      }
+
+      function updateConfigPreview() {
+        const s = Math.max(1, Number(document.getElementById('cfg-start').value) || 8);
+        const e = Math.max(s, Number(document.getElementById('cfg-end').value) || 30);
+        const st = Math.max(1, Number(document.getElementById('cfg-step').value) || 1);
+        let count = 0;
+        let total = 0;
+        for (let m = s; m <= e; m += st) {
+          count += 1;
+          total += m;
+        }
+        document.getElementById('cfg-summary').textContent = (i18n[state.lang] || i18n.ar).summaryText(count, total);
+      }
+
+      function openDrawer() {
+        document.getElementById('cfg-start').value = state.startMin;
+        document.getElementById('cfg-end').value = state.endMin;
+        document.getElementById('cfg-step').value = state.stepMin;
+        document.getElementById('cfg-break').value = state.breakMin;
+        document.getElementById('cfg-auto-break').checked = !!state.autoBreak;
+        document.getElementById('cfg-auto-next').checked = !!state.autoNext;
+        document.getElementById('cfg-tick-tock').checked = !!state.tickTock;
+        populateToneSelects();
+        updateConfigPreview();
+
+        const wrap = document.getElementById('drawer-wrapper');
+        const backdrop = document.getElementById('drawer-backdrop');
+        const panel = document.getElementById('drawer-panel');
+        wrap.classList.remove('hidden');
+        requestAnimationFrame(function () {
+          backdrop.classList.remove('opacity-0');
+          panel.classList.add('is-open');
+        });
+      }
+
+      function closeDrawer() {
+        const wrap = document.getElementById('drawer-wrapper');
+        const backdrop = document.getElementById('drawer-backdrop');
+        const panel = document.getElementById('drawer-panel');
+        backdrop.classList.add('opacity-0');
+        panel.classList.remove('is-open');
+        setTimeout(function () {
+          wrap.classList.add('hidden');
+        }, 260);
+      }
+
+      // ---- Event Bindings ----
+      document.getElementById('start-btn').addEventListener('click', toggleTimer);
+      document.getElementById('reset-btn').addEventListener('click', resetCurrentPhase);
+      document.getElementById('next-btn').addEventListener('click', skipNext);
+      document.getElementById('restart-ladder-btn').addEventListener('click', restartLadder);
+
+      document.getElementById('settings-btn').addEventListener('click', openDrawer);
+      document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+      document.getElementById('drawer-backdrop').addEventListener('click', closeDrawer);
+
+      document.getElementById('theme-btn').addEventListener('click', function () {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        saveState();
+        applyVisualTokens();
+      });
+
+      document.getElementById('lang-btn').addEventListener('click', function () {
+        state.lang = state.lang === 'ar' ? 'en' : 'ar';
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('mute-btn').addEventListener('click', function () {
+        unlockAudio();
+        state.muted = !state.muted;
+        saveState();
+        applyVisualTokens();
+        const t = i18n[state.lang] || i18n.ar;
+        showToast(state.muted ? t.toastMuted : t.toastUnmuted);
+      });
+
+      document.getElementById('topic-input').addEventListener('input', function (e) {
+        state.topic = e.target.value;
+        saveState();
+      });
+
+      document.querySelectorAll('.color-swatch').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.accent = btn.dataset.color;
+          saveState();
+          applyVisualTokens();
+          applyTimerStyle();
+        });
+      });
+
+      document.getElementById('custom-color-input').addEventListener('input', function (e) {
+        state.accent = e.target.value;
+        saveState();
+        applyVisualTokens();
+        applyTimerStyle();
+      });
+
+      document.querySelectorAll('.style-choice').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.timerStyle = btn.dataset.style;
+          saveState();
+          applyTimerStyle();
+        });
+      });
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('cfg-start').value = btn.dataset.start;
+          document.getElementById('cfg-end').value = btn.dataset.end;
+          document.getElementById('cfg-step').value = btn.dataset.step;
+          document.getElementById('cfg-break').value = btn.dataset.break;
+          updateConfigPreview();
+        });
+      });
+
+      ['cfg-start', 'cfg-end', 'cfg-step', 'cfg-break'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', updateConfigPreview);
+      });
+
+      document.querySelectorAll('.preview-tone-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          unlockAudio();
+          const selectId = btn.dataset.preview;
+          const sel = document.getElementById(selectId);
+          if (sel) playTone(sel.value, true);
+        });
+      });
+
+      document.getElementById('cfg-tick-tock').addEventListener('change', function (e) {
+        state.tickTock = e.target.checked;
+        saveState();
+        if (state.tickTock && !state.muted) {
+          unlockAudio();
+          playTickTock(true);
+        }
+      });
+
+      document.getElementById('preview-tick-btn').addEventListener('click', function () {
+        unlockAudio();
+        playTickTock(true);
+        setTimeout(function () {
+          playTickTock(true);
+        }, 500);
+      });
+
+      [
+        ['cfg-tone-start', 'toneStart'],
+        ['cfg-tone-end', 'toneEnd'],
+        ['cfg-tone-break-start', 'toneBreakStart'],
+        ['cfg-tone-break-end', 'toneBreakEnd']
+      ].forEach(function (pair) {
+        document.getElementById(pair[0]).addEventListener('change', function (e) {
+          state[pair[1]] = e.target.value;
+          saveState();
+        });
+      });
+
+      document.getElementById('apply-cfg-btn').addEventListener('click', function () {
+        const s = Math.max(1, Number(document.getElementById('cfg-start').value) || 8);
+        const e = Math.max(s, Number(document.getElementById('cfg-end').value) || 30);
+        const st = Math.max(1, Number(document.getElementById('cfg-step').value) || 1);
+        const br = Math.max(0, Number(document.getElementById('cfg-break').value) || 0);
+
+        state.startMin = s;
+        state.endMin = e;
+        state.stepMin = st;
+        state.breakMin = br;
+        state.autoBreak = document.getElementById('cfg-auto-break').checked;
+        state.autoNext = document.getElementById('cfg-auto-next').checked;
+        state.tickTock = document.getElementById('cfg-tick-tock').checked;
+        state.toneStart = document.getElementById('cfg-tone-start').value;
+        state.toneEnd = document.getElementById('cfg-tone-end').value;
+        state.toneBreakStart = document.getElementById('cfg-tone-break-start').value;
+        state.toneBreakEnd = document.getElementById('cfg-tone-break-end').value;
+
+        pauseTimer();
+        state.currentIndex = 0;
+        state.completedIndices = [];
+        state.phase = 'focus';
+        state.secondsLeft = s * 60;
+        saveState();
+        renderAll();
+        closeDrawer();
+        showToast((i18n[state.lang] || i18n.ar).toastSaved);
+      });
+
+      window.addEventListener('keydown', function (e) {
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          toggleTimer();
+        } else if (e.key === 'r' || e.key === 'R') {
+          resetCurrentPhase();
+        } else if (e.key === 'n' || e.key === 'N') {
+          skipNext();
+        } else if (e.key === 'm' || e.key === 'M') {
+          unlockAudio();
+          state.muted = !state.muted;
+          saveState();
+          applyVisualTokens();
+          const t = i18n[state.lang] || i18n.ar;
+          showToast(state.muted ? t.toastMuted : t.toastUnmuted);
+        }
+      });
+
+      // Initialize immediately once DOM is ready
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          updateDailyStreak();
+          renderAll();
+        });
+      } else {
+        updateDailyStreak();
+        renderAll();
+      }
+    })();
+  </script>
+</body>
+</html>
