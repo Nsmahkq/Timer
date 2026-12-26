@@ -4,16 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>نسمة — مؤقت الدراسة</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="Butterfly.png">
-<link rel="icon" type="image/png" sizes="192x192" href="Butterfly.png">
-<link rel="apple-touch-icon" sizes="180x180" href="Butterfly.png">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#FAF7F5">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="نسمة">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FAF7F5'/%3E%3Cpath d='M32 34c-6-14-20-16-21-5-1 8 8 11 16 9-6 4-8 11-2 15 5 3 8-4 7-11' fill='%23F4B6C6' stroke='%23E58CA4' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M32 34c6-14 20-16 21-5 1 8-8 11-16 9 6 4 8 11 2 15-5 3-8-4-7-11' fill='%23E58CA4' stroke='%23D6738E' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M32 28c-1.5-5-4-8-6-9M32 28c1.5-5 4-8 6-9' fill='none' stroke='%23B85D78' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/jpeg" sizes="32x32" href="Butterfly.JPEG?v=2" />
+  <link rel="icon" type="image/jpeg" sizes="192x192" href="Butterfly.JPEG?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="Butterfly.JPEG?v=2" />
+  <link rel="manifest" href="manifest.json?v=2" />
+  <meta name="theme-color" content="#FAF7F5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="نسمة" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -93,6 +92,21 @@
     html[dir="rtl"] body { font-family: "IBM Plex Sans Arabic", "DM Sans", system-ui, sans-serif; }
     html[dir="ltr"] body { font-family: "DM Sans", "IBM Plex Sans Arabic", system-ui, sans-serif; }
 
+    .brand-logo-mask {
+      width: 1.85rem;
+      height: 1.85rem;
+      background-color: var(--accent);
+      -webkit-mask-image: url("Butterfly.JPEG?v=2");
+      mask-image: url("Butterfly.JPEG?v=2");
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      transition: background-color 0.25s ease;
+    }
+
     .brand-wordmark {
       font-family: "Amiri", "Cairo", serif;
       font-weight: 700;
@@ -117,25 +131,8 @@
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .editorial-serif { font-family: "Playfair Display", "Plus Jakarta Sans", Georgia, serif; font-variant-numeric: tabular-nums; }
 
-    /* Background layer */
-    #bg-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      background-color: var(--bg-page);
-    }
-    #bg-image-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
+    #bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background-color: var(--bg-page); }
+    #bg-image-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.3s ease; }
     .bg-minimal { background-color: var(--bg-page); }
     .bg-blush-mesh {
       background:
@@ -154,69 +151,38 @@
     .bg-aurora::before { top: -18%; inset-inline-start: -12%; background: radial-gradient(circle, var(--aurora-1) 0%, var(--aurora-2) 60%, transparent 100%); }
     .bg-aurora::after { bottom: -20%; inset-inline-end: -10%; background: radial-gradient(circle, var(--aurora-3) 0%, var(--aurora-1) 60%, transparent 100%); animation-delay: -9s; }
     @keyframes auroraFloat { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(6%, 8%) scale(1.08); } 100% { transform: translate(-5%, -4%) scale(0.95); } }
-    .bg-waves {
-      background: linear-gradient(125deg, var(--bg-page) 0%, var(--aurora-1) 35%, var(--aurora-2) 70%, var(--bg-page) 100%);
-      background-size: 240% 240%; animation: waveShift 20s ease-in-out infinite;
-    }
+    .bg-waves { background: linear-gradient(125deg, var(--bg-page) 0%, var(--aurora-1) 35%, var(--aurora-2) 70%, var(--bg-page) 100%); background-size: 240% 240%; animation: waveShift 20s ease-in-out infinite; }
     @keyframes waveShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
     [data-theme="light"] .bg-dots { background-image: radial-gradient(rgba(45, 38, 38, 0.12) 1.3px, transparent 1.3px); background-size: 24px 24px; }
     [data-theme="dark"] .bg-dots { background-image: radial-gradient(rgba(246, 240, 242, 0.12) 1.3px, transparent 1.3px); background-size: 24px 24px; }
-    .bg-galaxy {
-      background: radial-gradient(ellipse at top, rgba(176, 156, 217, 0.24), transparent 60%),
-                  radial-gradient(ellipse at bottom, rgba(229, 140, 164, 0.18), transparent 60%), var(--bg-page);
-    }
-    [data-theme="dark"] .bg-galaxy {
-      background: radial-gradient(ellipse at 20% 20%, rgba(176, 156, 217, 0.22), transparent 52%),
-                  radial-gradient(ellipse at 80% 80%, rgba(229, 140, 164, 0.18), transparent 52%), #120F14;
-    }
-    .bg-light-rays::before {
-      content: ""; position: absolute; inset: -20%;
-      background: repeating-linear-gradient(118deg, transparent 0px, transparent 90px, var(--accent-soft) 130px, transparent 175px);
-      opacity: 0.55; animation: raysDrift 26s linear infinite;
-    }
+    .bg-galaxy { background: radial-gradient(ellipse at top, rgba(176, 156, 217, 0.24), transparent 60%), radial-gradient(ellipse at bottom, rgba(229, 140, 164, 0.18), transparent 60%), var(--bg-page); }
+    [data-theme="dark"] .bg-galaxy { background: radial-gradient(ellipse at 20% 20%, rgba(176, 156, 217, 0.22), transparent 52%), radial-gradient(ellipse at 80% 80%, rgba(229, 140, 164, 0.18), transparent 52%), #120F14; }
+    .bg-light-rays::before { content: ""; position: absolute; inset: -20%; background: repeating-linear-gradient(118deg, transparent 0px, transparent 90px, var(--accent-soft) 130px, transparent 175px); opacity: 0.55; animation: raysDrift 26s linear infinite; }
     @keyframes raysDrift { 0% { transform: translateX(-8%); } 50% { transform: translateX(8%); } 100% { transform: translateX(-8%); } }
-    .bg-floating-lines::before, .bg-floating-lines::after {
-      content: ""; position: absolute; width: 140%; height: 1px; left: -20%;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.28; animation: silkLine 16s ease-in-out infinite alternate;
-    }
+    .bg-floating-lines::before, .bg-floating-lines::after { content: ""; position: absolute; width: 140%; height: 1px; left: -20%; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.28; animation: silkLine 16s ease-in-out infinite alternate; }
     .bg-floating-lines::before { top: 34%; transform: rotate(-6deg); }
     .bg-floating-lines::after { top: 68%; transform: rotate(5deg); animation-delay: -8s; }
     @keyframes silkLine { 0% { transform: translateY(-20px) rotate(-6deg); opacity: 0.14; } 100% { transform: translateY(20px) rotate(-3deg); opacity: 0.34; } }
 
-    #bg-canvas, #ambient-canvas, #confetti-canvas {
-      position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none;
-    }
+    #bg-canvas, #ambient-canvas, #confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #bg-canvas { z-index: 0; }
     #ambient-canvas { z-index: 1; }
     #confetti-canvas { z-index: 70; }
-
     #app-shell { position: relative; z-index: 2; padding-bottom: 112px; }
 
-    .surface-card {
-      background-color: var(--bg-card); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-soft); box-shadow: var(--shadow-card);
-    }
+    .surface-card { background-color: var(--bg-card); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--border-soft); box-shadow: var(--shadow-card); }
     .surface-subtle { background-color: var(--bg-subtle); border: 1px solid var(--border-soft); }
     .quote-bar { background-color: var(--quote-bg); border: 1px solid var(--quote-border); }
 
-    .btn-primary {
-      background-color: var(--accent); color: var(--accent-text); box-shadow: var(--shadow-btn);
-      transition: transform 0.14s ease, filter 0.2s ease;
-    }
+    .btn-primary { background-color: var(--accent); color: var(--accent-text); box-shadow: var(--shadow-btn); transition: transform 0.14s ease, filter 0.2s ease; }
     .btn-primary:hover { filter: brightness(0.95); transform: translateY(-1px); }
     .btn-primary:active { transform: translateY(0) scale(0.98); }
 
-    .btn-icon {
-      background-color: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border-soft);
-      transition: background-color 0.2s ease, transform 0.14s ease, border-color 0.2s ease;
-    }
+    .btn-icon { background-color: var(--bg-subtle); color: var(--text-main); border: 1px solid var(--border-soft); transition: background-color 0.2s ease, transform 0.14s ease, border-color 0.2s ease; }
     .btn-icon:hover { border-color: var(--accent); transform: translateY(-1px); }
     .btn-icon:active { transform: scale(0.96); }
 
-    .floating-dock {
-      background-color: var(--bg-card); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--border-soft); box-shadow: var(--shadow-dock);
-    }
+    .floating-dock { background-color: var(--bg-card); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px); border: 1px solid var(--border-soft); box-shadow: var(--shadow-dock); }
     .dock-btn { color: var(--text-muted); transition: color 0.18s ease, background-color 0.18s ease; }
     .dock-btn:hover { color: var(--text-main); background-color: var(--bg-subtle); }
     .dock-btn.is-active { color: var(--accent); background-color: var(--accent-soft); }
@@ -228,21 +194,14 @@
 
     .progress-ring-circle { transition: stroke-dashoffset 0.45s linear, stroke 0.25s ease; transform: rotate(-90deg); transform-origin: 50% 50%; }
 
-    .flip-card {
-      position: relative; background-color: var(--flip-bg); border: 1px solid var(--border-soft);
-      border-radius: 1.25rem; min-width: 96px; height: 112px; display: flex; align-items: center; justify-content: center;
-      box-shadow: var(--shadow-card); overflow: hidden;
-    }
+    .flip-card { position: relative; background-color: var(--flip-bg); border: 1px solid var(--border-soft); border-radius: 1.25rem; min-width: 96px; height: 112px; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-card); overflow: hidden; }
     @media (min-width: 640px) { .flip-card { min-width: 124px; height: 144px; border-radius: 1.5rem; } }
     .flip-card::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; background-color: var(--flip-split); }
 
     .swatch-selected { outline: 2px solid var(--text-main); outline-offset: 2px; }
 
     .sheet-backdrop { background: rgba(18, 14, 16, 0.36); backdrop-filter: blur(4px); transition: opacity 0.24s ease; }
-    .sheet-panel {
-      background-color: var(--bg-card-solid); border-inline-start: 1px solid var(--border-soft);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22); transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .sheet-panel { background-color: var(--bg-card-solid); border-inline-start: 1px solid var(--border-soft); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22); transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
     html[dir="rtl"] .sheet-panel { left: 0; right: auto; transform: translateX(-100%); }
     html[dir="ltr"] .sheet-panel { right: 0; left: auto; transform: translateX(100%); }
     .sheet-panel.is-open { transform: translateX(0) !important; }
@@ -250,18 +209,9 @@
     body.zen-mode header, body.zen-mode #topic-wrap, body.zen-mode #status-row, body.zen-mode #quote-card-wrap, body.zen-mode #floating-dock {
       opacity: 0; pointer-events: none; height: 0; margin: 0 !important; padding: 0 !important; overflow: hidden; visibility: hidden;
     }
-    body.zen-mode #app-shell {
-      padding-top: 0 !important; padding-bottom: 0 !important;
-      justify-content: center !important; align-items: center !important; min-height: 100vh !important;
-    }
-    body.zen-mode #main-card {
-      background: transparent; border-color: transparent; box-shadow: none; backdrop-filter: none;
-      margin: 0 auto !important; padding: 1rem !important; width: 100%;
-    }
-    #zen-exit-btn {
-      position: fixed; top: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 60;
-      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.2s ease;
-    }
+    body.zen-mode #app-shell { padding-top: 0 !important; padding-bottom: 0 !important; justify-content: center !important; align-items: center !important; min-height: 100vh !important; }
+    body.zen-mode #main-card { background: transparent; border-color: transparent; box-shadow: none; backdrop-filter: none; margin: 0 auto !important; padding: 1rem !important; width: 100%; }
+    #zen-exit-btn { position: fixed; top: 1.25rem; left: 50%; transform: translateX(-50%); z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.2s ease; }
     body.zen-mode #zen-exit-btn.is-visible { opacity: 1; pointer-events: auto; }
 
     #toast, #celebration-banner { transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -289,13 +239,8 @@
     <!-- Header -->
     <header class="flex items-center justify-between gap-2 mb-5 transition-all duration-300">
       <button id="identity-trigger" type="button" class="flex items-center gap-2.5 shrink-0 cursor-pointer group" aria-label="Identity">
-        <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 surface-subtle transition-transform group-hover:scale-105" style="background-color: var(--accent-soft); border-color: var(--quote-border);">
-          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M32 34c-6-14-20-16-21-5-1 8 8 11 16 9-6 4-8 11-2 15 5 3 8-4 7-11" fill="var(--accent)" fill-opacity="0.35" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M32 34c6-14 20-16 21-5 1 8-8 11-16 9 6 4 8 11 2 15-5 3-8-4-7-11" fill="var(--accent)" fill-opacity="0.88" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M32 28c-1.5-5-4-8-6-9M32 28c1.5-5 4-8 6-9" stroke="var(--text-main)" stroke-opacity="0.62" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="32" cy="34" r="2.2" fill="var(--text-main)" fill-opacity="0.52"/>
-          </svg>
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 surface-subtle transition-transform group-hover:scale-105 overflow-hidden" style="background-color: var(--accent-soft); border-color: var(--quote-border);">
+          <span class="brand-logo-mask" aria-hidden="true"></span>
         </div>
         <span class="brand-wordmark text-[1.45rem] sm:text-[1.6rem]" style="color: var(--text-main);">
           <span id="app-title">نسمة</span>
@@ -623,7 +568,7 @@
         </div>
       </div>
 
-      <!-- SETTINGS (4 Clean Sub-tabs: Appearance + Identity | Timer | Audio | Data) -->
+      <!-- SETTINGS -->
       <div id="tab-settings" class="sheet-tab space-y-5 hidden">
         <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl surface-subtle">
           <button type="button" data-stab="appearance" class="stab-btn py-2 rounded-xl text-xs font-bold cursor-pointer"></button>
@@ -632,7 +577,6 @@
           <button type="button" data-stab="data" class="stab-btn py-2 rounded-xl text-xs font-bold cursor-pointer"></button>
         </div>
 
-        <!-- Sub-tab: Appearance & Identity -->
         <div id="stab-appearance" class="stab-panel space-y-4">
           <div class="space-y-2">
             <div id="lbl-identity" class="text-sm font-bold"></div>
@@ -685,7 +629,6 @@
           </div>
         </div>
 
-        <!-- Sub-tab: Timer -->
         <div id="stab-timer" class="stab-panel space-y-4 hidden">
           <div class="grid grid-cols-2 gap-3">
             <div><label for="cfg-start" id="lbl-start" class="block text-xs font-semibold mb-1" style="color: var(--text-muted);"></label><input id="cfg-start" type="number" min="1" max="120" class="w-full px-3 py-2 rounded-xl text-sm font-bold border surface-subtle outline-none" style="color: var(--text-main);" /></div>
@@ -701,7 +644,6 @@
           <button id="apply-cfg-btn" type="button" class="btn-primary w-full py-3 rounded-2xl text-sm font-bold cursor-pointer"></button>
         </div>
 
-        <!-- Sub-tab: Audio -->
         <div id="stab-audio" class="stab-panel space-y-3 hidden">
           <div class="flex items-center justify-between">
             <label class="flex items-center gap-2 cursor-pointer"><input id="cfg-tick-tock" type="checkbox" class="w-4 h-4 rounded" style="accent-color: var(--accent);" /><span id="lbl-tick-tock" class="text-xs font-bold"></span></label>
@@ -711,7 +653,6 @@
           <p id="audio-hint" class="text-[11px] leading-relaxed opacity-75 pt-2" style="color: var(--text-muted);"></p>
         </div>
 
-        <!-- Sub-tab: Data & Backup (No fake login!) -->
         <div id="stab-data" class="stab-panel space-y-4 hidden">
           <div class="surface-subtle rounded-2xl p-4 space-y-1.5">
             <div id="lbl-local-title" class="text-sm font-bold"></div>
@@ -743,7 +684,6 @@
       const STORAGE_KEY = 'nasma_timer_v5';
       const PRESET_COLORS = ['#E58CA4', '#B09CD9', '#88BFA8', '#EEAA8E', '#8BB8DB'];
 
-      // 15 Professional Timer Sound Definitions (uses sounds/<key>.mp3 if present, with rich layered Web Audio fallback)
       const SOUND_KEYS = [
         'zen_bell', 'temple_gong', 'wooden_block', 'soft_harp', 'marimba_up',
         'crystal_drop', 'warm_piano', 'chime_wind', 'lofi_blip', 'analog_ding',
@@ -752,26 +692,14 @@
 
       const i18n = {
         ar: {
-          dir: 'rtl',
-          langBtn: 'EN',
-          docTitle: 'مؤقت الدراسة',
-          streakText: n => toAr(n) + ' يوم',
-          modeFocus: 'تركيز',
-          modeBreak: 'راحة',
-          minLabel: m => toAr(m) + ' د',
-          nextLabel: m => 'التالي: ' + toAr(m) + ' د',
-          lastRung: 'الأخيرة',
-          endAt: t => 'ينتهي ' + toAr(t),
-          topicPlaceholder: 'موضوع الجلسة',
-          start: 'ابدأ',
-          pause: 'إيقاف',
-          resume: 'استئناف',
+          dir: 'rtl', langBtn: 'EN', docTitle: 'مؤقت الدراسة', streakText: n => toAr(n) + ' يوم',
+          modeFocus: 'تركيز', modeBreak: 'راحة', minLabel: m => toAr(m) + ' د', nextLabel: m => 'التالي: ' + toAr(m) + ' د',
+          lastRung: 'الأخيرة', endAt: t => 'ينتهي ' + toAr(t), topicPlaceholder: 'موضوع الجلسة',
+          start: 'ابدأ', pause: 'إيقاف', resume: 'استئناف',
           cardStats: (done, total, mins) => toAr(done) + ' / ' + toAr(total) + ' • ' + toAr(mins) + ' د اليوم',
           quoteCats: { literary: 'الأدب', reflective: 'تأملات', custom: 'خاص', mix: 'مزيج' },
           quoteRotate: { manual: 'يدوي', '30': 'كل ٣٠ ث', '60': 'كل دقيقة', '300': 'كل ٥ د', session: 'مع كل جلسة' },
-          lblQuoteCat: 'نوع الاقتباس',
-          lblQuoteRotate: 'التبديل التلقائي',
-          editActiveMode: 'تعديل وقت المؤقت الحالي',
+          lblQuoteCat: 'نوع الاقتباس', lblQuoteRotate: 'التبديل التلقائي', editActiveMode: 'تعديل وقت المؤقت الحالي',
           modes: {
             ladder30: (s, e) => 'ارتقاء ' + toAr(s) + '→' + toAr(e),
             ladder21: (s, e) => 'سريع ' + toAr(s) + '→' + toAr(e),
@@ -791,15 +719,8 @@
           },
           sheets: { sessions: 'الجلسات', stats: 'الإحصاءات', trophies: 'الإنجازات', scene: 'المشهد', settings: 'الإعدادات' },
           stabs: { appearance: 'المظهر', timer: 'المؤقت', audio: 'الصوت', data: 'البيانات' },
-          restartSessions: 'إعادة',
-          statsProgress: 'التقدّم',
-          studied: 'المنجز',
-          remaining: 'المتبقي',
-          completed: 'الجلسات',
-          statAlltime: 'الكلي',
-          lblQuests: 'مهام اليوم',
-          lblBadges: 'الشارات',
-          levelTitles: ['بذرة', 'برعم', 'نبتة', 'زهرة', 'شجرة'],
+          restartSessions: 'إعادة', statsProgress: 'التقدّم', studied: 'المنجز', remaining: 'المتبقي', completed: 'الجلسات', statAlltime: 'الكلي',
+          lblQuests: 'مهام اليوم', lblBadges: 'الشارات', levelTitles: ['بذرة', 'برعم', 'نبتة', 'زهرة', 'شجرة'],
           levelPrefix: (lv, name) => 'المستوى ' + toAr(lv) + ' • ' + name,
           quests: [
             { id: 'q1', title: 'جلسة واحدة', target: 1, xp: 20 },
@@ -807,45 +728,21 @@
             { id: 'q3', title: 'ساعة تركيز', target: 60, xp: 60 }
           ],
           badges: [
-            { id: 'b1', icon: '✨', name: 'البداية' },
-            { id: 'b2', icon: '🌿', name: '٥ جلسات' },
-            { id: 'b3', icon: '🔥', name: '٣ أيام' },
-            { id: 'b4', icon: '🌸', name: 'ساعة كاملة' },
-            { id: 'b5', icon: '🏔️', name: 'الرحلة كاملة' },
-            { id: 'b6', icon: '🦋', name: 'أثر الفراشة' }
+            { id: 'b1', icon: '✨', name: 'البداية' }, { id: 'b2', icon: '🌿', name: '٥ جلسات' },
+            { id: 'b3', icon: '🔥', name: '٣ أيام' }, { id: 'b4', icon: '🌸', name: 'ساعة كاملة' },
+            { id: 'b5', icon: '🏔️', name: 'الرحلة كاملة' }, { id: 'b6', icon: '🦋', name: 'أثر الفراشة' }
           ],
-          lblTimerStyle: 'شكل الساعة',
-          styles: { dial: 'قرص', flip: 'تقويم', rings: 'حلقات', hourglass: 'رملية', editorial: 'تحريري', thread: 'خيط', bar: 'شريط' },
-          lblHideSeconds: 'إخفاء الثواني',
-          lblShowEndtime: 'وقت الانتهاء',
-          lblBg: 'الخلفية',
+          lblTimerStyle: 'شكل الساعة', styles: { dial: 'قرص', flip: 'تقويم', rings: 'حلقات', hourglass: 'رملية', editorial: 'تحريري', thread: 'خيط', bar: 'شريط' },
+          lblHideSeconds: 'إخفاء الثواني', lblShowEndtime: 'وقت الانتهاء', lblBg: 'الخلفية',
           bgs: { 'minimal': 'بسيط', 'blush-mesh': 'تدرج ناعم', 'aurora': 'شفق', 'waves': 'موجات', 'dots': 'نقاط', 'galaxy': 'مجرة', 'light-rays': 'أشعة', 'floating-lines': 'خطوط' },
-          lblUploadBg: 'رفع صورة خلفية',
-          lblBgBlur: 'الضبابية (Blur)',
-          lblBgOpacity: 'الشفافية',
-          clearBg: 'إزالة الصورة',
-          lblAmbient: 'المؤثر الجوي',
-          ambients: { none: 'بدون', rain: 'مطر', sakura: 'ساكورا', fireflies: 'يراعات', snow: 'ثلج' },
-          lblIdentity: 'الهوية والاسم',
-          lblShowHeart: 'قلب صغير',
-          lblShowDoodle: 'خط فني',
-          lblFontSize: 'حجم الخط',
-          fontSizes: { normal: 'عادي', large: 'كبير', xlarge: 'كبير جداً' },
-          zenExit: 'خروج من التكبير',
-          lblDarkStyle: 'الوضع الليلي',
-          darkStyles: { matte: 'مطفي هادئ', illuminated: 'مضيء' },
-          lblAccent: 'اللون الرئيسي',
-          lblShowQuotes: 'شريط الاقتباسات',
-          customQuotePh: 'اكتبي اقتباسك الخاص...',
-          addQuoteBtn: 'إضافة',
-          lblStart: 'البداية (د)',
-          lblEnd: 'النهاية (د)',
-          lblStep: 'الزيادة (د)',
-          lblBreak: 'الراحة (د)',
-          lblAutoBreak: 'راحة تلقائية',
-          lblAutoNext: 'جلسة تلقائية',
-          applyBtn: 'تطبيق وحفظ',
-          lblTickTock: 'صوت تيك-توك',
+          lblUploadBg: 'رفع صورة خلفية', lblBgBlur: 'الضبابية (Blur)', lblBgOpacity: 'الشفافية', clearBg: 'إزالة الصورة',
+          lblAmbient: 'المؤثر الجوي', ambients: { none: 'بدون', rain: 'مطر', sakura: 'ساكورا', fireflies: 'يراعات', snow: 'ثلج' },
+          lblIdentity: 'الهوية والاسم', lblShowHeart: 'قلب صغير', lblShowDoodle: 'خط فني', lblFontSize: 'حجم الخط',
+          fontSizes: { normal: 'عادي', large: 'كبير', xlarge: 'كبير جداً' }, zenExit: 'خروج من التكبير',
+          lblDarkStyle: 'الوضع الليلي', darkStyles: { matte: 'مطفي هادئ', illuminated: 'مضيء' },
+          lblAccent: 'اللون الرئيسي', lblShowQuotes: 'شريط الاقتباسات', customQuotePh: 'اكتبي اقتباسك الخاص...', addQuoteBtn: 'إضافة',
+          lblStart: 'البداية (د)', lblEnd: 'النهاية (د)', lblStep: 'الزيادة (د)', lblBreak: 'الراحة (د)',
+          lblAutoBreak: 'راحة تلقائية', lblAutoNext: 'جلسة تلقائية', applyBtn: 'تطبيق وحفظ', lblTickTock: 'صوت تيك-توك',
           audioEvents: { toneStart: 'بدء الجلسة', toneEnd: 'نهاية الجلسة', toneBreakStart: 'بدء الاستراحة', toneBreakEnd: 'نهاية الاستراحة' },
           audioHint: 'يمكنكِ وضع ملفات MP3 حقيقية داخل مجلد sounds/ بجانب index.html لتشتغل تلقائياً بدل النغمات المدمجة.',
           tones: {
@@ -856,44 +753,22 @@
           },
           lblLocalTitle: 'الحفظ المحلي والنسخ الاحتياطي',
           lblLocalDesc: 'جميع جلساتك وإنجازاتك تُحفظ تلقائياً داخل هذا المتصفح بدون الحاجة لحساب. لنقل بياناتك لجهاز آخر، استخدمي تصدير واستيراد JSON.',
-          exportJson: 'تصدير JSON',
-          importJson: 'استيراد JSON',
-          fmtHM: min => {
-            const h = Math.floor(min / 60), m = min % 60;
-            return h === 0 ? toAr(m) + ' د' : toAr(h) + ' س ' + toAr(m) + ' د';
-          },
+          exportJson: 'تصدير JSON', importJson: 'استيراد JSON',
+          fmtHM: min => { const h = Math.floor(min / 60), m = min % 60; return h === 0 ? toAr(m) + ' د' : toAr(h) + ' س ' + toAr(m) + ' د'; },
           summaryText: (c, t) => toAr(c) + ' جلسات • ' + i18n.ar.fmtHM(t),
-          celebration: 'أتممتِ الجلسة بهدوء وإتقان',
-          toastSaved: 'تم الحفظ',
-          toastRestarted: 'تمت الإعادة',
-          toastMuted: 'مكتوم',
-          toastUnmuted: 'الصوت مفعّل',
-          toastQuoteAdded: 'أُضيف الاقتباس',
-          toastExported: 'تم التصدير',
-          toastImported: 'تم الاستيراد',
-          toastImportErr: 'ملف غير صالح'
+          celebration: 'أتممتِ الجلسة بهدوء وإتقان', toastSaved: 'تم الحفظ', toastRestarted: 'تمت الإعادة',
+          toastMuted: 'مكتوم', toastUnmuted: 'الصوت مفعّل', toastQuoteAdded: 'أُضيف الاقتباس',
+          toastExported: 'تم التصدير', toastImported: 'تم الاستيراد', toastImportErr: 'ملف غير صالح'
         },
         en: {
-          dir: 'ltr',
-          langBtn: 'عربي',
-          docTitle: 'Study Timer',
-          streakText: n => n + 'd',
-          modeFocus: 'Focus',
-          modeBreak: 'Break',
-          minLabel: m => m + 'm',
-          nextLabel: m => 'Next: ' + m + 'm',
-          lastRung: 'Final',
-          endAt: t => 'Ends ' + t,
-          topicPlaceholder: 'Current topic',
-          start: 'Start',
-          pause: 'Pause',
-          resume: 'Resume',
+          dir: 'ltr', langBtn: 'عربي', docTitle: 'Study Timer', streakText: n => n + 'd',
+          modeFocus: 'Focus', modeBreak: 'Break', minLabel: m => m + 'm', nextLabel: m => 'Next: ' + m + 'm',
+          lastRung: 'Final', endAt: t => 'Ends ' + t, topicPlaceholder: 'Current topic',
+          start: 'Start', pause: 'Pause', resume: 'Resume',
           cardStats: (done, total, mins) => done + ' / ' + total + ' • ' + mins + 'm today',
           quoteCats: { literary: 'Literary', reflective: 'Reflective', custom: 'Custom', mix: 'Mix' },
           quoteRotate: { manual: 'Manual', '30': 'Every 30s', '60': 'Every 1m', '300': 'Every 5m', session: 'Per session' },
-          lblQuoteCat: 'Quote category',
-          lblQuoteRotate: 'Auto-rotate',
-          editActiveMode: 'Edit active timer',
+          lblQuoteCat: 'Quote category', lblQuoteRotate: 'Auto-rotate', editActiveMode: 'Edit active timer',
           modes: {
             ladder30: (s, e) => 'Ladder ' + s + '→' + e,
             ladder21: (s, e) => 'Quick ' + s + '→' + e,
@@ -912,15 +787,8 @@
           },
           sheets: { sessions: 'Sessions', stats: 'Stats', trophies: 'Trophies', scene: 'Scene', settings: 'Settings' },
           stabs: { appearance: 'Appearance', timer: 'Timer', audio: 'Audio', data: 'Data' },
-          restartSessions: 'Reset',
-          statsProgress: 'Progress',
-          studied: 'Studied',
-          remaining: 'Remaining',
-          completed: 'Completed',
-          statAlltime: 'All-time',
-          lblQuests: 'Daily quests',
-          lblBadges: 'Badges',
-          levelTitles: ['Seed', 'Sprout', 'Plant', 'Bloom', 'Tree'],
+          restartSessions: 'Reset', statsProgress: 'Progress', studied: 'Studied', remaining: 'Remaining', completed: 'Completed', statAlltime: 'All-time',
+          lblQuests: 'Daily quests', lblBadges: 'Badges', levelTitles: ['Seed', 'Sprout', 'Plant', 'Bloom', 'Tree'],
           levelPrefix: (lv, name) => 'Lv ' + lv + ' • ' + name,
           quests: [
             { id: 'q1', title: '1 session', target: 1, xp: 20 },
@@ -928,45 +796,21 @@
             { id: 'q3', title: '60 min focus', target: 60, xp: 60 }
           ],
           badges: [
-            { id: 'b1', icon: '✨', name: 'First step' },
-            { id: 'b2', icon: '🌿', name: '5 sessions' },
-            { id: 'b3', icon: '🔥', name: '3-day streak' },
-            { id: 'b4', icon: '🌸', name: '1 hour' },
-            { id: 'b5', icon: '🏔️', name: 'Full journey' },
-            { id: 'b6', icon: '🦋', name: 'Butterfly' }
+            { id: 'b1', icon: '✨', name: 'First step' }, { id: 'b2', icon: '🌿', name: '5 sessions' },
+            { id: 'b3', icon: '🔥', name: '3-day streak' }, { id: 'b4', icon: '🌸', name: '1 hour' },
+            { id: 'b5', icon: '🏔️', name: 'Full journey' }, { id: 'b6', icon: '🦋', name: 'Butterfly' }
           ],
-          lblTimerStyle: 'Clock style',
-          styles: { dial: 'Dial', flip: 'Flip', rings: 'Rings', hourglass: 'Hourglass', editorial: 'Editorial', thread: 'Thread', bar: 'Bar' },
-          lblHideSeconds: 'Hide seconds',
-          lblShowEndtime: 'Show end time',
-          lblBg: 'Background',
+          lblTimerStyle: 'Clock style', styles: { dial: 'Dial', flip: 'Flip', rings: 'Rings', hourglass: 'Hourglass', editorial: 'Editorial', thread: 'Thread', bar: 'Bar' },
+          lblHideSeconds: 'Hide seconds', lblShowEndtime: 'Show end time', lblBg: 'Background',
           bgs: { 'minimal': 'Minimal', 'blush-mesh': 'Blush Mesh', 'aurora': 'Aurora', 'waves': 'Waves', 'dots': 'Dots', 'galaxy': 'Galaxy', 'light-rays': 'Light Rays', 'floating-lines': 'Silk Lines' },
-          lblUploadBg: 'Upload background image',
-          lblBgBlur: 'Blur',
-          lblBgOpacity: 'Opacity',
-          clearBg: 'Remove image',
-          lblAmbient: 'Ambient effect',
-          ambients: { none: 'None', rain: 'Rain', sakura: 'Sakura', fireflies: 'Fireflies', snow: 'Snow' },
-          lblIdentity: 'Identity & Name',
-          lblShowHeart: 'Heart dot',
-          lblShowDoodle: 'Doodle line',
-          lblFontSize: 'Font size',
-          fontSizes: { normal: 'Normal', large: 'Large', xlarge: 'Extra Large' },
-          zenExit: 'Exit Fullscreen',
-          lblDarkStyle: 'Dark mode',
-          darkStyles: { matte: 'Matte', illuminated: 'Illuminated' },
-          lblAccent: 'Accent color',
-          lblShowQuotes: 'Quote bar',
-          customQuotePh: 'Write your quote...',
-          addQuoteBtn: 'Add',
-          lblStart: 'Start (m)',
-          lblEnd: 'End (m)',
-          lblStep: 'Step (m)',
-          lblBreak: 'Break (m)',
-          lblAutoBreak: 'Auto break',
-          lblAutoNext: 'Auto next',
-          applyBtn: 'Apply & Save',
-          lblTickTock: 'Tick-tock sound',
+          lblUploadBg: 'Upload background image', lblBgBlur: 'Blur', lblBgOpacity: 'Opacity', clearBg: 'Remove image',
+          lblAmbient: 'Ambient effect', ambients: { none: 'None', rain: 'Rain', sakura: 'Sakura', fireflies: 'Fireflies', snow: 'Snow' },
+          lblIdentity: 'Identity & Name', lblShowHeart: 'Heart dot', lblShowDoodle: 'Doodle line', lblFontSize: 'Font size',
+          fontSizes: { normal: 'Normal', large: 'Large', xlarge: 'Extra Large' }, zenExit: 'Exit Fullscreen',
+          lblDarkStyle: 'Dark mode', darkStyles: { matte: 'Matte', illuminated: 'Illuminated' },
+          lblAccent: 'Accent color', lblShowQuotes: 'Quote bar', customQuotePh: 'Write your quote...', addQuoteBtn: 'Add',
+          lblStart: 'Start (m)', lblEnd: 'End (m)', lblStep: 'Step (m)', lblBreak: 'Break (m)',
+          lblAutoBreak: 'Auto break', lblAutoNext: 'Auto next', applyBtn: 'Apply & Save', lblTickTock: 'Tick-tock sound',
           audioEvents: { toneStart: 'Session start', toneEnd: 'Session end', toneBreakStart: 'Break start', toneBreakEnd: 'Break end' },
           audioHint: 'Drop real MP3 files inside a sounds/ folder next to index.html to play them automatically instead of the built-in synth tones.',
           tones: {
@@ -977,98 +821,36 @@
           },
           lblLocalTitle: 'Local Storage & Backup',
           lblLocalDesc: 'All your progress is saved automatically in this browser with no account required. Use JSON Export/Import to move data between devices.',
-          exportJson: 'Export JSON',
-          importJson: 'Import JSON',
-          fmtHM: min => {
-            const h = Math.floor(min / 60), m = min % 60;
-            return h === 0 ? m + 'm' : h + 'h ' + m + 'm';
-          },
+          exportJson: 'Export JSON', importJson: 'Import JSON',
+          fmtHM: min => { const h = Math.floor(min / 60), m = min % 60; return h === 0 ? m + 'm' : h + 'h ' + m + 'm'; },
           summaryText: (c, t) => c + ' sessions • ' + i18n.en.fmtHM(t),
-          celebration: 'Session complete, calmly done',
-          toastSaved: 'Saved',
-          toastRestarted: 'Reset',
-          toastMuted: 'Muted',
-          toastUnmuted: 'Unmuted',
-          toastQuoteAdded: 'Quote added',
-          toastExported: 'Exported',
-          toastImported: 'Imported',
-          toastImportErr: 'Invalid file'
+          celebration: 'Session complete, calmly done', toastSaved: 'Saved', toastRestarted: 'Reset',
+          toastMuted: 'Muted', toastUnmuted: 'Unmuted', toastQuoteAdded: 'Quote added',
+          toastExported: 'Exported', toastImported: 'Imported', toastImportErr: 'Invalid file'
         }
       };
 
       const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-      function toAr(val) {
-        return String(val).replace(/\d/g, d => AR_DIGITS[d]);
-      }
-      function fmtNum(val) {
-        return state.lang === 'ar' ? toAr(val) : String(val);
-      }
+      function toAr(val) { return String(val).replace(/\d/g, d => AR_DIGITS[d]); }
+      function fmtNum(val) { return state.lang === 'ar' ? toAr(val) : String(val); }
 
       const defaultState = {
-        lang: 'ar',
-        nameAr: 'نسمة',
-        nameEn: 'Nasma',
-        showHeart: true,
-        showDoodle: false,
-        theme: 'light',
-        fontSize: 'large',
-        darkStyle: 'matte',
-        accent: '#E58CA4',
-        timerStyle: 'dial',
-        bgStyle: 'blush-mesh',
-        customBgImage: '',
-        bgBlur: 4,
-        bgOpacity: 45,
-        ambient: 'none',
-        hideSeconds: false,
-        showEndTime: false,
-        showQuotes: true,
-        quoteCategory: 'mix',
-        quoteRotate: 'manual',
-        customQuotes: [],
-        quoteIndex: 0,
-        muted: false,
-        topic: '',
-        activeMode: 'ladder30',
-        startMin: 8,
-        endMin: 30,
-        stepMin: 1,
-        breakMin: 2,
-        rounds: 4,
-        autoBreak: true,
-        autoNext: false,
-        tickTock: false,
-        toneStart: 'crystal_drop',
-        toneEnd: 'zen_bell',
-        toneBreakStart: 'wooden_block',
-        toneBreakEnd: 'soft_harp',
-        currentIndex: 0,
-        completedIndices: [],
-        phase: 'focus',
-        secondsLeft: 8 * 60,
-        streakCount: 1,
-        lastActiveDate: null,
-        totalFocusMinutes: 0,
-        totalSessionsDone: 0,
-        xp: 0,
-        unlockedBadges: [],
-        todayDate: null,
-        todaySessions: 0,
-        todayMinutes: 0
+        lang: 'ar', nameAr: 'نسمة', nameEn: 'Nasma', showHeart: true, showDoodle: false,
+        theme: 'light', fontSize: 'large', darkStyle: 'matte', accent: '#E58CA4',
+        timerStyle: 'dial', bgStyle: 'blush-mesh', customBgImage: '', bgBlur: 4, bgOpacity: 45,
+        ambient: 'none', hideSeconds: false, showEndTime: false, showQuotes: true,
+        quoteCategory: 'mix', quoteRotate: 'manual', customQuotes: [], quoteIndex: 0,
+        muted: false, topic: '', activeMode: 'ladder30', startMin: 8, endMin: 30, stepMin: 1,
+        breakMin: 2, rounds: 4, autoBreak: true, autoNext: false, tickTock: false,
+        toneStart: 'crystal_drop', toneEnd: 'zen_bell', toneBreakStart: 'wooden_block', toneBreakEnd: 'soft_harp',
+        currentIndex: 0, completedIndices: [], phase: 'focus', secondsLeft: 8 * 60,
+        streakCount: 1, lastActiveDate: null, totalFocusMinutes: 0, totalSessionsDone: 0,
+        xp: 0, unlockedBadges: [], todayDate: null, todaySessions: 0, todayMinutes: 0
       };
 
       let state = loadState();
-      let timerId = null;
-      let isRunning = false;
-      let activeSheet = null;
-      let activeSubTab = 'appearance';
-      let audioCtx = null;
-      let tickPhase = false;
-      let toastTimer = null;
-      let celebrationTimer = null;
-      let quoteTimer = null;
-      let ambientRaf = null;
-      let particles = [];
+      let timerId = null, isRunning = false, activeSheet = null, activeSubTab = 'appearance';
+      let audioCtx = null, tickPhase = false, toastTimer = null, quoteTimer = null, ambientRaf = null, particles = [];
 
       function loadState() {
         try {
@@ -1077,14 +859,11 @@
           return Object.assign({}, defaultState, JSON.parse(raw));
         } catch (e) { return Object.assign({}, defaultState); }
       }
-      function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      }
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
 
       function getSessionsList() {
         if (state.activeMode === 'pomodoro' || state.activeMode === 'deep') {
-          const r = Math.max(1, Number(state.rounds) || 4);
-          return Array(r).fill(Math.max(1, Number(state.startMin) || 25));
+          return Array(Math.max(1, Number(state.rounds) || 4)).fill(Math.max(1, Number(state.startMin) || 25));
         }
         const s = Math.max(1, Number(state.startMin) || 8);
         const e = Math.max(s, Number(state.endMin) || 30);
@@ -1104,10 +883,7 @@
         const s = Math.max(0, Math.floor(totalSeconds));
         const mins = state.hideSeconds ? Math.ceil(s / 60) : Math.floor(s / 60);
         const secs = s % 60;
-        return {
-          mm: fmtNum(String(mins).padStart(2, '0')),
-          ss: fmtNum(String(secs).padStart(2, '0'))
-        };
+        return { mm: fmtNum(String(mins).padStart(2, '0')), ss: fmtNum(String(secs).padStart(2, '0')) };
       }
 
       function formatClock(s) {
@@ -1123,7 +899,6 @@
         toastTimer = setTimeout(() => el.classList.add('opacity-0', '-translate-y-3'), 2000);
       }
 
-      // ---- Rich Audio Engine (MP3 ready + layered Web Audio fallback) ----
       function unlockAudio() {
         if (!audioCtx) {
           const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1134,7 +909,6 @@
 
       function playTone(key, force) {
         if (!force && state.muted) return;
-        // 1) Try local real MP3 file first (sounds/<key>.mp3)
         try {
           const audio = new Audio('sounds/' + key + '.mp3');
           audio.volume = 0.7;
@@ -1151,13 +925,10 @@
           if (!audioCtx) return;
           const now = audioCtx.currentTime;
           const ping = (f, off, dur, vol, type = 'sine', endF) => {
-            const osc = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            osc.type = type;
-            osc.frequency.setValueAtTime(f, now + off);
+            const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+            osc.type = type; osc.frequency.setValueAtTime(f, now + off);
             if (endF) osc.frequency.exponentialRampToValueAtTime(endF, now + off + dur);
-            g.gain.setValueAtTime(0.0001, now + off);
-            g.gain.linearRampToValueAtTime(vol, now + off + 0.015);
+            g.gain.setValueAtTime(0.0001, now + off); g.gain.linearRampToValueAtTime(vol, now + off + 0.015);
             g.gain.exponentialRampToValueAtTime(0.0001, now + off + dur);
             osc.connect(g); g.connect(audioCtx.destination);
             osc.start(now + off); osc.stop(now + off + dur + 0.04);
@@ -1189,20 +960,16 @@
           unlockAudio();
           if (!audioCtx) return;
           const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(tickPhase ? 1200 : 880, now);
+          const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+          osc.type = 'triangle'; osc.frequency.setValueAtTime(tickPhase ? 1200 : 880, now);
           tickPhase = !tickPhase;
-          g.gain.setValueAtTime(0.0001, now);
-          g.gain.exponentialRampToValueAtTime(0.06, now + 0.004);
+          g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.06, now + 0.004);
           g.gain.exponentialRampToValueAtTime(0.0001, now + 0.028);
           osc.connect(g); g.connect(audioCtx.destination);
           osc.start(now); osc.stop(now + 0.035);
         } catch (e) {}
       }
 
-      // ---- Quotes ----
       function getQuotesPool() {
         const t = i18n[state.lang];
         const custom = (state.customQuotes || []).map(q => ({ text: q, author: state.lang === 'ar' ? '— خاص' : '— Custom' }));
@@ -1230,7 +997,6 @@
         }
       }
 
-      // ---- Ambient Effects ----
       function resizeCanvas() {
         const c = document.getElementById('ambient-canvas');
         c.width = window.innerWidth; c.height = window.innerHeight;
@@ -1252,8 +1018,7 @@
       }
       function startAmbient() {
         if (ambientRaf) cancelAnimationFrame(ambientRaf);
-        const c = document.getElementById('ambient-canvas');
-        const ctx = c.getContext('2d');
+        const c = document.getElementById('ambient-canvas'), ctx = c.getContext('2d');
         function draw() {
           ctx.clearRect(0, 0, c.width, c.height);
           const m = state.ambient;
@@ -1284,7 +1049,6 @@
         draw();
       }
 
-      // ---- Render ----
       function applyVisuals() {
         const root = document.documentElement;
         root.setAttribute('data-theme', state.theme);
@@ -1453,12 +1217,8 @@
           if (m === 'ladder21') { state.startMin=8; state.endMin=21; state.stepMin=1; state.breakMin=2; }
           if (m === 'pomodoro') { state.startMin=25; state.endMin=25; state.stepMin=1; state.breakMin=5; state.rounds=4; }
           if (m === 'deep') { state.startMin=50; state.endMin=50; state.stepMin=1; state.breakMin=10; state.rounds=2; }
-          pauseTimer();
-          state.currentIndex = 0; state.completedIndices = []; state.phase = 'focus';
-          state.secondsLeft = getTotalSeconds();
-          saveState();
-          document.getElementById('mode-popover').classList.add('hidden');
-          renderAll();
+          pauseTimer(); state.currentIndex = 0; state.completedIndices = []; state.phase = 'focus'; state.secondsLeft = getTotalSeconds();
+          saveState(); document.getElementById('mode-popover').classList.add('hidden'); renderAll();
         });
       }
 
@@ -1472,10 +1232,8 @@
         const t = i18n[state.lang];
         const list = getSessionsList();
         const idx = Math.max(0, Math.min(list.length - 1, state.currentIndex));
-        const curMin = list[idx];
-        const nextMin = list[idx + 1];
-        const clock = formatClock(state.secondsLeft);
-        const parts = formatClockParts(state.secondsLeft);
+        const curMin = list[idx], nextMin = list[idx + 1];
+        const clock = formatClock(state.secondsLeft), parts = formatClockParts(state.secondsLeft);
         const subTxt = state.phase === 'break' ? t.modeBreak : t.minLabel(curMin);
         const nextTxt = state.phase === 'break' ? t.minLabel(curMin) : (nextMin ? t.nextLabel(nextMin) : t.lastRung);
 
@@ -1502,16 +1260,13 @@
         document.getElementById('start-label').textContent = isRunning ? t.pause : (state.secondsLeft < tot && state.secondsLeft > 0 ? t.resume : t.start);
 
         const ratio = tot > 0 ? Math.max(0, Math.min(1, state.secondsLeft / tot)) : 0;
-        const dc = 2 * Math.PI * 106;
-        const dp = document.getElementById('dial-progress');
+        const dc = 2 * Math.PI * 106, dp = document.getElementById('dial-progress');
         dp.style.strokeDasharray = dc; dp.style.strokeDashoffset = dc * (1 - ratio);
         document.getElementById('thread-fill').style.width = (ratio * 100) + '%';
         document.getElementById('soft-bar-fill').style.width = (ratio * 100) + '%';
         const oc = 2 * Math.PI * 108, ic = 2 * Math.PI * 94;
-        document.getElementById('rings-outer').style.strokeDasharray = oc;
-        document.getElementById('rings-outer').style.strokeDashoffset = oc * (1 - ratio);
-        document.getElementById('rings-inner').style.strokeDasharray = ic;
-        document.getElementById('rings-inner').style.strokeDashoffset = ic * (1 - ratio);
+        document.getElementById('rings-outer').style.strokeDasharray = oc; document.getElementById('rings-outer').style.strokeDashoffset = oc * (1 - ratio);
+        document.getElementById('rings-inner').style.strokeDasharray = ic; document.getElementById('rings-inner').style.strokeDashoffset = ic * (1 - ratio);
         document.getElementById('hg-sand-top').setAttribute('height', String(44 * ratio));
         document.getElementById('hg-sand-top').setAttribute('y', String(58 - 44 * ratio));
         document.getElementById('hg-sand-bot').setAttribute('height', String(44 * (1 - ratio)));
@@ -1527,10 +1282,8 @@
       }
 
       function renderSessionsAndStats() {
-        const t = i18n[state.lang];
-        const list = getSessionsList();
-        const totMin = list.reduce((a, b) => a + b, 0);
-        const doneSet = new Set(state.completedIndices);
+        const t = i18n[state.lang], list = getSessionsList();
+        const totMin = list.reduce((a, b) => a + b, 0), doneSet = new Set(state.completedIndices);
         let doneMin = 0; doneSet.forEach(i => { if (list[i]) doneMin += list[i]; });
         const pct = totMin > 0 ? Math.round((doneMin / totMin) * 100) : 0;
 
@@ -1555,8 +1308,7 @@
       }
 
       function renderTrophies() {
-        const t = i18n[state.lang];
-        const lv = Math.min(5, Math.floor((state.xp || 0) / 100) + 1);
+        const t = i18n[state.lang], lv = Math.min(5, Math.floor((state.xp || 0) / 100) + 1);
         document.getElementById('plant-stage-icon').textContent = ['🌰','🌱','🌿','🌸','🌳'][lv-1];
         document.getElementById('trophy-level-title').textContent = t.levelPrefix(lv, t.levelTitles[lv-1]);
         document.getElementById('trophy-xp-text').textContent = fmtNum(state.xp) + ' XP';
@@ -1572,16 +1324,10 @@
       }
 
       function renderAll() {
-        applyVisuals();
-        applyClockStyle();
-        renderTranslations();
-        renderTimer();
-        renderSessionsAndStats();
-        renderTrophies();
+        applyVisuals(); applyClockStyle(); renderTranslations(); renderTimer(); renderSessionsAndStats(); renderTrophies();
         document.getElementById('topic-input').value = state.topic || '';
       }
 
-      // ---- Timer Logic ----
       function pauseTimer() { if (timerId) { clearInterval(timerId); timerId = null; } isRunning = false; renderTimer(); }
       function startTimer() {
         if (isRunning) return;
@@ -1589,18 +1335,12 @@
         if (state.secondsLeft === getTotalSeconds()) playTone(state.phase === 'break' ? state.toneBreakStart : state.toneStart, false);
         isRunning = true; renderTimer();
         timerId = setInterval(() => {
-          if (state.secondsLeft > 1) {
-            state.secondsLeft--;
-            if (state.phase === 'focus') playTickTock(false);
-            renderTimer();
-          } else {
-            state.secondsLeft = 0; renderTimer(); completePhase();
-          }
+          if (state.secondsLeft > 1) { state.secondsLeft--; if (state.phase === 'focus') playTickTock(false); renderTimer(); }
+          else { state.secondsLeft = 0; renderTimer(); completePhase(); }
         }, 1000);
       }
       function completePhase() {
-        const list = getSessionsList();
-        pauseTimer();
+        const list = getSessionsList(); pauseTimer();
         if (state.phase === 'focus') {
           playTone(state.toneEnd, false);
           const mins = list[Math.min(list.length - 1, state.currentIndex)];
@@ -1622,27 +1362,19 @@
         }
       }
 
-      // ---- Sheets ----
       function openSheet(name, subTab) {
-        activeSheet = name;
-        if (subTab) activeSubTab = subTab;
+        activeSheet = name; if (subTab) activeSubTab = subTab;
         document.querySelectorAll('.sheet-tab').forEach(el => el.classList.add('hidden'));
         document.getElementById('tab-' + name).classList.remove('hidden');
         document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('is-active', b.dataset.sheet === name));
         if (name === 'settings') {
           switchSubTab(activeSubTab);
-          document.getElementById('cfg-name-ar').value = state.nameAr;
-          document.getElementById('cfg-name-en').value = state.nameEn;
-          document.getElementById('cfg-show-heart').checked = state.showHeart;
-          document.getElementById('cfg-show-doodle').checked = state.showDoodle;
-          document.getElementById('cfg-show-quotes').checked = state.showQuotes;
-          document.getElementById('cfg-start').value = state.startMin;
-          document.getElementById('cfg-end').value = state.endMin;
-          document.getElementById('cfg-step').value = state.stepMin;
-          document.getElementById('cfg-break').value = state.breakMin;
-          document.getElementById('cfg-auto-break').checked = state.autoBreak;
-          document.getElementById('cfg-auto-next').checked = state.autoNext;
-          document.getElementById('cfg-tick-tock').checked = state.tickTock;
+          document.getElementById('cfg-name-ar').value = state.nameAr; document.getElementById('cfg-name-en').value = state.nameEn;
+          document.getElementById('cfg-show-heart').checked = state.showHeart; document.getElementById('cfg-show-doodle').checked = state.showDoodle;
+          document.getElementById('cfg-show-quotes').checked = state.showQuotes; document.getElementById('cfg-start').value = state.startMin;
+          document.getElementById('cfg-end').value = state.endMin; document.getElementById('cfg-step').value = state.stepMin;
+          document.getElementById('cfg-break').value = state.breakMin; document.getElementById('cfg-auto-break').checked = state.autoBreak;
+          document.getElementById('cfg-auto-next').checked = state.autoNext; document.getElementById('cfg-tick-tock').checked = state.tickTock;
           updateSummary();
         }
         renderTranslations();
@@ -1673,22 +1405,17 @@
         document.getElementById('cfg-summary').textContent = i18n[state.lang].summaryText(c, tot);
       }
 
-      // ---- Build dial ticks ----
       const ticksG = document.getElementById('dial-ticks');
       for (let i = 0; i < 60; i++) {
         const a = (i / 60) * Math.PI * 2, maj = i % 5 === 0;
         const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-        l.setAttribute('x1', 140 + Math.cos(a) * (maj ? 116 : 120));
-        l.setAttribute('y1', 140 + Math.sin(a) * (maj ? 116 : 120));
-        l.setAttribute('x2', 140 + Math.cos(a) * 128);
-        l.setAttribute('y2', 140 + Math.sin(a) * 128);
+        l.setAttribute('x1', 140 + Math.cos(a) * (maj ? 116 : 120)); l.setAttribute('y1', 140 + Math.sin(a) * (maj ? 116 : 120));
+        l.setAttribute('x2', 140 + Math.cos(a) * 128); l.setAttribute('y2', 140 + Math.sin(a) * 128);
         l.setAttribute('stroke', maj ? 'var(--accent)' : 'var(--text-muted)');
-        l.setAttribute('stroke-width', maj ? '2.2' : '1.2');
-        l.setAttribute('opacity', maj ? '0.85' : '0.32');
+        l.setAttribute('stroke-width', maj ? '2.2' : '1.2'); l.setAttribute('opacity', maj ? '0.85' : '0.32');
         ticksG.appendChild(l);
       }
 
-      // ---- Events ----
       document.getElementById('start-btn').onclick = () => isRunning ? pauseTimer() : startTimer();
       document.getElementById('reset-btn').onclick = () => { pauseTimer(); state.secondsLeft = getTotalSeconds(); saveState(); renderTimer(); };
       document.getElementById('next-btn').onclick = () => {
@@ -1706,22 +1433,12 @@
       let zenBtnTimer = null;
       function showZenExitBtn() {
         const zb = document.getElementById('zen-exit-btn');
-        zb.classList.add('is-visible');
-        clearTimeout(zenBtnTimer);
+        zb.classList.add('is-visible'); clearTimeout(zenBtnTimer);
         zenBtnTimer = setTimeout(() => { if (document.body.classList.contains('zen-mode')) zb.classList.remove('is-visible'); }, 3000);
       }
-      document.getElementById('zen-top-btn').onclick = () => {
-        document.body.classList.add('zen-mode');
-        showZenExitBtn();
-      };
-      document.getElementById('zen-exit-btn').onclick = e => {
-        e.stopPropagation();
-        document.body.classList.remove('zen-mode');
-        document.getElementById('zen-exit-btn').classList.remove('is-visible');
-      };
-      document.getElementById('main-card').addEventListener('click', () => {
-        if (document.body.classList.contains('zen-mode')) showZenExitBtn();
-      });
+      document.getElementById('zen-top-btn').onclick = () => { document.body.classList.add('zen-mode'); showZenExitBtn(); };
+      document.getElementById('zen-exit-btn').onclick = e => { e.stopPropagation(); document.body.classList.remove('zen-mode'); document.getElementById('zen-exit-btn').classList.remove('is-visible'); };
+      document.getElementById('main-card').addEventListener('click', () => { if (document.body.classList.contains('zen-mode')) showZenExitBtn(); });
       document.querySelectorAll('.fsize-btn').forEach(b => b.onclick = () => { state.fontSize = b.dataset.fsize; saveState(); applyVisuals(); renderTranslations(); });
       document.getElementById('topic-input').oninput = e => { state.topic = e.target.value; saveState(); };
 
@@ -1760,8 +1477,7 @@
       document.getElementById('custom-color-input').oninput = e => { state.accent = e.target.value; saveState(); applyVisuals(); };
       document.getElementById('cfg-show-quotes').onchange = e => { state.showQuotes = e.target.checked; saveState(); applyVisuals(); };
       document.getElementById('add-quote-btn').onclick = () => {
-        const inp = document.getElementById('custom-quote-input');
-        const v = inp.value.trim(); if (!v) return;
+        const inp = document.getElementById('custom-quote-input'), v = inp.value.trim(); if (!v) return;
         state.customQuotes.push(v); state.quoteCategory = 'custom'; state.quoteIndex = state.customQuotes.length - 1;
         inp.value = ''; saveState(); renderQuote(); renderTranslations(); showToast(i18n[state.lang].toastQuoteAdded);
       };
@@ -1772,8 +1488,7 @@
         state.endMin = Math.max(state.startMin, Number(document.getElementById('cfg-end').value) || 30);
         state.stepMin = Math.max(1, Number(document.getElementById('cfg-step').value) || 1);
         state.breakMin = Math.max(0, Number(document.getElementById('cfg-break').value) || 0);
-        state.autoBreak = document.getElementById('cfg-auto-break').checked;
-        state.autoNext = document.getElementById('cfg-auto-next').checked;
+        state.autoBreak = document.getElementById('cfg-auto-break').checked; state.autoNext = document.getElementById('cfg-auto-next').checked;
         pauseTimer(); state.currentIndex = 0; state.completedIndices = []; state.phase = 'focus'; state.secondsLeft = getTotalSeconds();
         saveState(); renderAll(); closeSheet(); showToast(i18n[state.lang].toastSaved);
       };
@@ -1783,8 +1498,8 @@
 
       document.getElementById('export-btn').onclick = () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a'); a.href = url; a.download = 'nasma-timer-backup.json';
+        const url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = 'nasma-timer-backup.json';
         document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
         showToast(i18n[state.lang].toastExported);
       };
